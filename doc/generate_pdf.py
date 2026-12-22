@@ -608,8 +608,8 @@ def generate_paper_pdf():
         "(1) <i>Unbuffered Fine-Tuned Headline CV &amp; Fold-1 LR Selection:</i> Headline fine-tuned spatial-CV scores (75.1%–82.0%) are historical unbuffered results affected by Fold 1–4 hyperparameter-tuning leakage "
         "(Fold 0 deployed weights remained unleaked) and must not be read as leakage-free performance; unbuffered CV, 1.5 km buffered CV (frozen/WC+DEM dropping 4.4–6.8 pts vs. fixed 2 km CV; 3.6–5.5 pts beyond random-drop controls), 5.0 km blocks, and unseen-region LORO remain distinct evaluation regimes. (2) <i>Label Independence &amp; Single-Rater External Audit:</i> Finalized "
         "Table I thresholds followed Pass-2 (91.61% Agreed–Pass-2 match) with no external ground-truth cadastral survey, authors acted as "
-        "adjudicators, and focal PLOTTED_LAYOUT has κ = 0.5185; in the balanced 250-tile audit, Agreed labels match the external rater on 209/250 = 83.60% while Dual model predictions match on 212/250 = 84.80%, and agreement with one external rater does not establish statewide accuracy or a strict human-performance ceiling. (3) <i>Temporal Baseline Mismatch &amp; Resolution:</i> 2021 WorldCover provides a fixed historical baseline while Esri World Imagery tiles "
-        "(fetched through December 2026 where logged) have unrecorded, tile-varying acquisition dates at 10 m vs. sub-meter resolution without PLOTTED_LAYOUT, Dynamic World [16] / Open Buildings [14] remain unbenchmarked, "
+        "adjudicators, and focal PLOTTED_LAYOUT has κ = 0.5185; in the balanced 250-tile audit, Agreed labels match the external rater on 209/250 = 83.60% while Dual model predictions match on 212/250 = 84.80%, and agreement with one external rater does not establish statewide accuracy or a strict human-performance ceiling. (3) <i>Temporal Baseline Mismatch &amp; Resolution:</i> 2021 WorldCover (10 m resolution, no PLOTTED_LAYOUT) provides a fixed historical baseline, whereas sub-meter Esri World Imagery tiles "
+        "(fetched through December 2026 where logged) have unrecorded, tile-varying acquisition dates; Dynamic World [16] / Open Buildings [14] remain unbenchmarked, "
         "and 224 px resizing omits remote-sensing SSL backbones [18], [19]. (4) <i>Single-seed Spatial CV vs. 3-Seed LORO &amp; Scope:</i> Table II spatial CV uses single-seed runs (so block bootstrap omits training-seed variance), whereas Table VIII pairs 3-seed FT LORO means with deterministic/single-run probes across small regional sample sizes.",
         body_style,
     ))
@@ -620,7 +620,7 @@ def generate_paper_pdf():
         "All satellite tiles depict public overhead morphology without personally identifiable ground-level imagery or private cadastral owner records. "
         "Satellite pixels remain governed by Esri World Imagery terms of use, which restrict redistribution and evolve across imagery refreshes; "
         "accordingly, we release classification code, spatial block definitions, anonymized coordinates, fetch dates, zoom-18 tile (x, y) coordinates, "
-        "Agreed/external label manifests, frozen embedding caches, OOF/LORO predictions, and checkpoints in the repository audit bundle (https://github.com/chmounikaxyz-ui/land-verification/tree/main/reviewer_audit_bundle) without redistributing raw "
+        "Agreed/external label manifests, frozen embedding caches, OOF/LORO predictions, and evaluation logs in the repository audit bundle (https://github.com/chmounikaxyz-ui/land-verification/tree/main/reviewer_audit_bundle) without redistributing raw "
         "proprietary imagery tiles, and recommend logging Esri Wayback release tags and pixel checksums in future collections.",
         body_style,
     ))
