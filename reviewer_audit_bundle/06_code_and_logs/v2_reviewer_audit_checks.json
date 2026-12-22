@@ -1,0 +1,822 @@
+{
+  "tile_flow": {
+    "total": 1132,
+    "a1_valid": 1126,
+    "a2_valid": 1127,
+    "dual_valid": 1124,
+    "agreed_valid": 1128,
+    "agreed_eq_a1_all": 918,
+    "agreed_eq_a2_all": 1037,
+    "agreed_eq_a1_valid": 915,
+    "agreed_eq_a2_valid": 1033
+  },
+  "cv_2x2_shared_1125": {
+    "efficientnet_b0": {
+      "trP1_teP1": 79.46,
+      "trP1_teAg": 75.03,
+      "trAg_teP1": 73.24,
+      "trAg_teP2": 77.58,
+      "trAg_teAg": 80.46,
+      "same_rule_diff": 1.0,
+      "same_rule_ci95": [
+        -2.74,
+        5.03
+      ],
+      "same_rule_p_raw": 0.5871412858714129,
+      "train_align_diff": 5.43,
+      "train_align_ci95": [
+        2.45,
+        8.48
+      ],
+      "train_align_p_raw": 0.00019998000199980003,
+      "same_rule_p_holm": 1.0,
+      "train_align_p_holm": 0.0011998800119988001
+    },
+    "convnext_tiny": {
+      "trP1_teP1": 80.25,
+      "trP1_teAg": 75.59,
+      "trAg_teP1": 74.7,
+      "trAg_teP2": 77.35,
+      "trAg_teAg": 80.22,
+      "same_rule_diff": -0.03,
+      "same_rule_ci95": [
+        -3.69,
+        4.02
+      ],
+      "same_rule_p_raw": 0.9873012698730127,
+      "train_align_diff": 4.63,
+      "train_align_ci95": [
+        0.88,
+        8.41
+      ],
+      "train_align_p_raw": 0.0163983601639836,
+      "same_rule_p_holm": 1.0,
+      "train_align_p_holm": 0.05679432056794321
+    },
+    "swin_t": {
+      "trP1_teP1": 81.12,
+      "trP1_teAg": 75.9,
+      "trAg_teP1": 74.96,
+      "trAg_teP2": 77.02,
+      "trAg_teAg": 80.44,
+      "same_rule_diff": -0.68,
+      "same_rule_ci95": [
+        -4.35,
+        3.31
+      ],
+      "same_rule_p_raw": 0.7351264873512648,
+      "train_align_diff": 4.54,
+      "train_align_ci95": [
+        0.85,
+        8.44
+      ],
+      "train_align_p_raw": 0.014198580141985802,
+      "same_rule_p_holm": 1.0,
+      "train_align_p_holm": 0.05679432056794321
+    },
+    "densenet121": {
+      "trP1_teP1": 78.9,
+      "trP1_teAg": 74.51,
+      "trAg_teP1": 74.68,
+      "trAg_teP2": 76.63,
+      "trAg_teAg": 79.0,
+      "same_rule_diff": 0.1,
+      "same_rule_ci95": [
+        -3.75,
+        4.39
+      ],
+      "same_rule_p_raw": 0.9285071492850715,
+      "train_align_diff": 4.49,
+      "train_align_ci95": [
+        1.07,
+        8.06
+      ],
+      "train_align_p_raw": 0.009799020097990201,
+      "same_rule_p_holm": 1.0,
+      "train_align_p_holm": 0.04899510048995101
+    },
+    "resnet18": {
+      "trP1_teP1": 78.51,
+      "trP1_teAg": 73.38,
+      "trAg_teP1": 70.74,
+      "trAg_teP2": 72.86,
+      "trAg_teAg": 75.02,
+      "same_rule_diff": -3.49,
+      "same_rule_ci95": [
+        -7.69,
+        0.97
+      ],
+      "same_rule_p_raw": 0.12158784121587841,
+      "train_align_diff": 1.64,
+      "train_align_ci95": [
+        -2.34,
+        5.48
+      ],
+      "train_align_p_raw": 0.41155884411558846,
+      "same_rule_p_holm": 0.7295270472952705,
+      "train_align_p_holm": 0.41155884411558846
+    },
+    "yolov8n_cls": {
+      "trP1_teP1": 76.5,
+      "trP1_teAg": 71.09,
+      "trAg_teP1": 69.7,
+      "trAg_teP2": 74.14,
+      "trAg_teAg": 76.17,
+      "same_rule_diff": -0.33,
+      "same_rule_ci95": [
+        -4.58,
+        4.0
+      ],
+      "same_rule_p_raw": 0.8855114488551145,
+      "train_align_diff": 5.08,
+      "train_align_ci95": [
+        0.76,
+        9.45
+      ],
+      "train_align_p_raw": 0.022997700229977002,
+      "same_rule_p_holm": 1.0,
+      "train_align_p_holm": 0.05679432056794321
+    }
+  },
+  "three_way_p1_p2_ag": {
+    "ESA WorldCover (Linear)": {
+      "scv_P1_P1": 72.53,
+      "scv_P1_Ag": 70.59,
+      "scv_P2_P2": 69.25,
+      "scv_P2_Ag": 70.6,
+      "scv_Ag_P2": 69.91,
+      "scv_Ag_Ag": 71.57,
+      "loro_P1_Ag": 63.97,
+      "loro_P2_P2": 63.46,
+      "loro_P2_Ag": 65.06,
+      "loro_Ag_Ag": 69.3
+    },
+    "Frozen Swin-Tiny Probe": {
+      "scv_P1_P1": 76.97,
+      "scv_P1_Ag": 72.22,
+      "scv_P2_P2": 71.77,
+      "scv_P2_Ag": 74.46,
+      "scv_Ag_P2": 75.53,
+      "scv_Ag_Ag": 78.1,
+      "loro_P1_Ag": 58.32,
+      "loro_P2_P2": 62.28,
+      "loro_P2_Ag": 66.35,
+      "loro_Ag_Ag": 71.45
+    }
+  },
+  "loro_2x2_shared_1125": {
+    "ZeroParam_WC_Rule": {
+      "teP1": 54.38,
+      "teAg": 61.68
+    },
+    "ExG+Grad (Linear)": {
+      "trP1_teP1": 56.76,
+      "trP1_teAg": 56.73,
+      "trAg_teP1": 59.03,
+      "trAg_teAg": 59.67
+    },
+    "ESA WorldCover (Linear)": {
+      "trP1_teP1": 64.11,
+      "trP1_teAg": 63.63,
+      "trAg_teP1": 67.77,
+      "trAg_teAg": 69.34
+    },
+    "WorldCover+CopDEM (Linear)": {
+      "trP1_teP1": 59.5,
+      "trP1_teAg": 60.09,
+      "trAg_teP1": 69.04,
+      "trAg_teAg": 70.5
+    },
+    "Frozen ResNet-18 Probe": {
+      "trP1_teP1": 53.77,
+      "trP1_teAg": 53.19,
+      "trAg_teP1": 61.3,
+      "trAg_teAg": 61.83
+    },
+    "Frozen EffNet-B0 Probe": {
+      "trP1_teP1": 56.53,
+      "trP1_teAg": 56.69,
+      "trAg_teP1": 66.04,
+      "trAg_teAg": 67.58
+    },
+    "Frozen ConvNeXt-T Probe": {
+      "trP1_teP1": 55.23,
+      "trP1_teAg": 58.58,
+      "trAg_teP1": 65.56,
+      "trAg_teAg": 69.8
+    },
+    "Frozen Swin-Tiny Probe": {
+      "trP1_teP1": 56.41,
+      "trP1_teAg": 58.57,
+      "trAg_teP1": 65.21,
+      "trAg_teAg": 71.63
+    }
+  },
+  "block_cluster_stats": {
+    "Swin-T FT vs ExG+Grad": {
+      "point_delta_mf1": 11.85,
+      "boot_mean_delta_mf1": 12.03,
+      "block_ci95": [
+        8.31,
+        15.98
+      ],
+      "block_mf1_p_boot": 0.00019998000199980003,
+      "le0_count": 0,
+      "ge0_count": 10000,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 8.765643400600329e-07,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 86,
+      "block_p_holm": 7.889079060540295e-06,
+      "block_mf1_p_holm": 0.0017998200179982003
+    },
+    "Swin-T FT vs WorldCover Linear": {
+      "point_delta_mf1": 9.38,
+      "boot_mean_delta_mf1": 9.31,
+      "block_ci95": [
+        5.83,
+        12.58
+      ],
+      "block_mf1_p_boot": 0.00019998000199980003,
+      "le0_count": 0,
+      "ge0_count": 10000,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 1.128947710938845e-06,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 77,
+      "block_p_holm": 9.03158168751076e-06,
+      "block_mf1_p_holm": 0.0017998200179982003
+    },
+    "Swin-T FT vs WC+CopDEM (HGBT)": {
+      "point_delta_mf1": 5.21,
+      "boot_mean_delta_mf1": 5.19,
+      "block_ci95": [
+        1.72,
+        8.47
+      ],
+      "block_mf1_p_boot": 0.0059994000599940004,
+      "le0_count": 29,
+      "ge0_count": 9971,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.008924688751161805,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 83,
+      "block_p_holm": 0.06247282125813263,
+      "block_mf1_p_holm": 0.035996400359964
+    },
+    "Swin-T FT vs YOLOv8n-cls FT": {
+      "point_delta_mf1": 4.26,
+      "boot_mean_delta_mf1": 4.31,
+      "block_ci95": [
+        1.79,
+        6.83
+      ],
+      "block_mf1_p_boot": 0.0007999200079992001,
+      "le0_count": 3,
+      "ge0_count": 9997,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.017256700044689016,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 69,
+      "block_p_holm": 0.1035402002681341,
+      "block_mf1_p_holm": 0.005599440055994401
+    },
+    "Swin-T FT vs Frozen Swin-T": {
+      "point_delta_mf1": 1.54,
+      "boot_mean_delta_mf1": 1.51,
+      "block_ci95": [
+        -1.08,
+        4.06
+      ],
+      "block_mf1_p_boot": 0.2535746425357464,
+      "le0_count": 1267,
+      "ge0_count": 8733,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.5263388015070967,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 65,
+      "block_p_holm": 1.0,
+      "block_mf1_p_holm": 0.7607239276072393
+    },
+    "EffNet-B0 FT vs Swin-T FT": {
+      "point_delta_mf1": 0.01,
+      "boot_mean_delta_mf1": 0.01,
+      "block_ci95": [
+        -3.05,
+        3.07
+      ],
+      "block_mf1_p_boot": 0.9945005499450055,
+      "le0_count": 5028,
+      "ge0_count": 4972,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.6027675546305551,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 67,
+      "block_p_holm": 1.0,
+      "block_mf1_p_holm": 1.0
+    },
+    "Dual (Swin+Cnx) vs Swin-T FT": {
+      "point_delta_mf1": 1.06,
+      "boot_mean_delta_mf1": 1.05,
+      "block_ci95": [
+        -0.31,
+        2.38
+      ],
+      "block_mf1_p_boot": 0.12458754124587541,
+      "le0_count": 622,
+      "ge0_count": 9378,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.12848829947709042,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 35,
+      "block_p_holm": 0.6424414973854521,
+      "block_mf1_p_holm": 0.5699430056994301
+    },
+    "Swin-T+WC+DEM vs Swin-T FT": {
+      "point_delta_mf1": 1.49,
+      "boot_mean_delta_mf1": 1.5,
+      "block_ci95": [
+        -0.34,
+        3.57
+      ],
+      "block_mf1_p_boot": 0.11398860113988601,
+      "le0_count": 569,
+      "ge0_count": 9431,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.16899496622734111,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 36,
+      "block_p_holm": 0.6759798649093645,
+      "block_mf1_p_holm": 0.5699430056994301
+    },
+    "ResNet-18 FT vs WC+CopDEM (HGBT)": {
+      "point_delta_mf1": -0.2,
+      "boot_mean_delta_mf1": -0.29,
+      "block_ci95": [
+        -4.09,
+        3.19
+      ],
+      "block_mf1_p_boot": 0.8905109489051095,
+      "le0_count": 5548,
+      "ge0_count": 4452,
+      "n_boot": 10000,
+      "block_wilcoxon_p": 0.845411483378036,
+      "n_blocks": 120,
+      "n_nonzero_blocks": 89,
+      "block_p_holm": 1.0,
+      "block_mf1_p_holm": 1.0
+    }
+  },
+  "wc_temporal_decomposition": {
+    "full_5cls_delta_mf1": 9.38,
+    "static_4cls_swin_mf1": 83.47,
+    "static_4cls_wc_mf1": 77.73,
+    "static_4cls_delta_mf1": 5.74,
+    "static_4cls_ci95": [
+      2.16,
+      8.9
+    ],
+    "static_4cls_p_boot": 0.0027,
+    "plotted_swin_f1": 68.64,
+    "plotted_wc_f1": 44.68,
+    "plotted_delta_f1": 23.96,
+    "plotted_share_of_5cls_gap_pct": 51.1
+  },
+  "spatial_sensitivity": {
+    "ExG+Grad (Linear)": {
+      "buffered_1500m_acc": 65.43,
+      "buffered_1500m_mf1": 62.22,
+      "subsample_matched_acc_mean": 68.94,
+      "subsample_matched_mf1_mean": 66.4,
+      "subsample_matched_mf1_sd": 0.76,
+      "avg_train_dropped": 394.2,
+      "blocks_5km_acc": 67.82,
+      "blocks_5km_mf1": 64.85,
+      "n_5km_blocks": 44
+    },
+    "ESA WorldCover (Linear)": {
+      "buffered_1500m_acc": 71.37,
+      "buffered_1500m_mf1": 70.16,
+      "subsample_matched_acc_mean": 72.18,
+      "subsample_matched_mf1_mean": 71.0,
+      "subsample_matched_mf1_sd": 0.52,
+      "avg_train_dropped": 394.2,
+      "blocks_5km_acc": 72.96,
+      "blocks_5km_mf1": 71.79,
+      "n_5km_blocks": 44
+    },
+    "WorldCover+CopDEM (HGBT)": {
+      "buffered_1500m_acc": 70.3,
+      "buffered_1500m_mf1": 69.27,
+      "subsample_matched_acc_mean": 75.27,
+      "subsample_matched_mf1_mean": 74.73,
+      "subsample_matched_mf1_sd": 1.1,
+      "avg_train_dropped": 394.2,
+      "blocks_5km_acc": 73.67,
+      "blocks_5km_mf1": 72.95,
+      "n_5km_blocks": 44
+    },
+    "Frozen EffNet-B0 Probe": {
+      "buffered_1500m_acc": 73.05,
+      "buffered_1500m_mf1": 71.22,
+      "subsample_matched_acc_mean": 77.18,
+      "subsample_matched_mf1_mean": 75.88,
+      "subsample_matched_mf1_sd": 1.11,
+      "avg_train_dropped": 394.2,
+      "blocks_5km_acc": 76.86,
+      "blocks_5km_mf1": 75.18,
+      "n_5km_blocks": 44
+    },
+    "Frozen ConvNeXt-T Probe": {
+      "buffered_1500m_acc": 73.58,
+      "buffered_1500m_mf1": 71.61,
+      "subsample_matched_acc_mean": 76.58,
+      "subsample_matched_mf1_mean": 75.25,
+      "subsample_matched_mf1_sd": 1.15,
+      "avg_train_dropped": 394.2,
+      "blocks_5km_acc": 75.62,
+      "blocks_5km_mf1": 73.93,
+      "n_5km_blocks": 44
+    },
+    "Frozen Swin-Tiny Probe": {
+      "buffered_1500m_acc": 74.02,
+      "buffered_1500m_mf1": 72.81,
+      "subsample_matched_acc_mean": 77.91,
+      "subsample_matched_mf1_mean": 76.69,
+      "subsample_matched_mf1_sd": 1.14,
+      "avg_train_dropped": 394.2,
+      "blocks_5km_acc": 76.15,
+      "blocks_5km_mf1": 74.99,
+      "n_5km_blocks": 44
+    }
+  },
+  "interior_vs_edge_oof": {
+    "EffNet-B0 FT": {
+      "interior_mf1": 76.17,
+      "interior_ci95": [
+        70.75,
+        81.3
+      ],
+      "edge_mf1": 81.8,
+      "edge_ci95": [
+        78.85,
+        84.39
+      ]
+    },
+    "Swin-Tiny FT": {
+      "interior_mf1": 76.8,
+      "interior_ci95": [
+        70.99,
+        81.3
+      ],
+      "edge_mf1": 81.49,
+      "edge_ci95": [
+        78.66,
+        84.06
+      ]
+    },
+    "Swin-T+WC+DEM": {
+      "interior_mf1": 79.6,
+      "interior_ci95": [
+        74.82,
+        84.05
+      ],
+      "edge_mf1": 82.59,
+      "edge_ci95": [
+        79.85,
+        85.2
+      ]
+    }
+  },
+  "interior_class_mix": {
+    "OPEN_AGR": 52,
+    "PLOTTED_LAYOUT": 50,
+    "SPARSE_BUILT": 50,
+    "DENSE_URBAN": 85,
+    "WATER_WETLAND": 34
+  },
+  "border_class_mix": {
+    "OPEN_AGR": 198,
+    "PLOTTED_LAYOUT": 155,
+    "SPARSE_BUILT": 166,
+    "DENSE_URBAN": 274,
+    "WATER_WETLAND": 64
+  },
+  "region_class_counts": {
+    "Eluru_Kolleru": {
+      "total": 109,
+      "P1": {
+        "OPEN_AGR": 41,
+        "PLOTTED_LAYOUT": 2,
+        "SPARSE_BUILT": 3,
+        "DENSE_URBAN": 17,
+        "WATER_WETLAND": 46,
+        "SKIPPED": 0
+      },
+      "P2": {
+        "OPEN_AGR": 46,
+        "PLOTTED_LAYOUT": 2,
+        "SPARSE_BUILT": 2,
+        "DENSE_URBAN": 18,
+        "WATER_WETLAND": 41,
+        "SKIPPED": 0
+      },
+      "Ag": {
+        "OPEN_AGR": 41,
+        "PLOTTED_LAYOUT": 2,
+        "SPARSE_BUILT": 2,
+        "DENSE_URBAN": 18,
+        "WATER_WETLAND": 46,
+        "SKIPPED": 0
+      }
+    },
+    "Kurnool": {
+      "total": 100,
+      "P1": {
+        "OPEN_AGR": 6,
+        "PLOTTED_LAYOUT": 16,
+        "SPARSE_BUILT": 17,
+        "DENSE_URBAN": 60,
+        "WATER_WETLAND": 1,
+        "SKIPPED": 0
+      },
+      "P2": {
+        "OPEN_AGR": 5,
+        "PLOTTED_LAYOUT": 11,
+        "SPARSE_BUILT": 17,
+        "DENSE_URBAN": 65,
+        "WATER_WETLAND": 2,
+        "SKIPPED": 0
+      },
+      "Ag": {
+        "OPEN_AGR": 5,
+        "PLOTTED_LAYOUT": 9,
+        "SPARSE_BUILT": 15,
+        "DENSE_URBAN": 67,
+        "WATER_WETLAND": 4,
+        "SKIPPED": 0
+      }
+    },
+    "Rajahmundry_Kakinada": {
+      "total": 164,
+      "P1": {
+        "OPEN_AGR": 11,
+        "PLOTTED_LAYOUT": 20,
+        "SPARSE_BUILT": 40,
+        "DENSE_URBAN": 69,
+        "WATER_WETLAND": 23,
+        "SKIPPED": 1
+      },
+      "P2": {
+        "OPEN_AGR": 10,
+        "PLOTTED_LAYOUT": 8,
+        "SPARSE_BUILT": 41,
+        "DENSE_URBAN": 78,
+        "WATER_WETLAND": 27,
+        "SKIPPED": 0
+      },
+      "Ag": {
+        "OPEN_AGR": 9,
+        "PLOTTED_LAYOUT": 13,
+        "SPARSE_BUILT": 44,
+        "DENSE_URBAN": 72,
+        "WATER_WETLAND": 26,
+        "SKIPPED": 0
+      }
+    },
+    "Tirupati": {
+      "total": 136,
+      "P1": {
+        "OPEN_AGR": 19,
+        "PLOTTED_LAYOUT": 56,
+        "SPARSE_BUILT": 29,
+        "DENSE_URBAN": 29,
+        "WATER_WETLAND": 0,
+        "SKIPPED": 3
+      },
+      "P2": {
+        "OPEN_AGR": 36,
+        "PLOTTED_LAYOUT": 17,
+        "SPARSE_BUILT": 49,
+        "DENSE_URBAN": 31,
+        "WATER_WETLAND": 0,
+        "SKIPPED": 3
+      },
+      "Ag": {
+        "OPEN_AGR": 30,
+        "PLOTTED_LAYOUT": 21,
+        "SPARSE_BUILT": 50,
+        "DENSE_URBAN": 32,
+        "WATER_WETLAND": 0,
+        "SKIPPED": 3
+      }
+    },
+    "Visakhapatnam": {
+      "total": 243,
+      "P1": {
+        "OPEN_AGR": 100,
+        "PLOTTED_LAYOUT": 48,
+        "SPARSE_BUILT": 25,
+        "DENSE_URBAN": 58,
+        "WATER_WETLAND": 10,
+        "SKIPPED": 2
+      },
+      "P2": {
+        "OPEN_AGR": 84,
+        "PLOTTED_LAYOUT": 42,
+        "SPARSE_BUILT": 36,
+        "DENSE_URBAN": 60,
+        "WATER_WETLAND": 21,
+        "SKIPPED": 0
+      },
+      "Ag": {
+        "OPEN_AGR": 90,
+        "PLOTTED_LAYOUT": 39,
+        "SPARSE_BUILT": 33,
+        "DENSE_URBAN": 61,
+        "WATER_WETLAND": 20,
+        "SKIPPED": 0
+      }
+    },
+    "Vja_Amaravati_Guntur": {
+      "total": 380,
+      "P1": {
+        "OPEN_AGR": 37,
+        "PLOTTED_LAYOUT": 166,
+        "SPARSE_BUILT": 87,
+        "DENSE_URBAN": 90,
+        "WATER_WETLAND": 0,
+        "SKIPPED": 0
+      },
+      "P2": {
+        "OPEN_AGR": 75,
+        "PLOTTED_LAYOUT": 120,
+        "SPARSE_BUILT": 65,
+        "DENSE_URBAN": 116,
+        "WATER_WETLAND": 2,
+        "SKIPPED": 2
+      },
+      "Ag": {
+        "OPEN_AGR": 75,
+        "PLOTTED_LAYOUT": 121,
+        "SPARSE_BUILT": 72,
+        "DENSE_URBAN": 109,
+        "WATER_WETLAND": 2,
+        "SKIPPED": 1
+      }
+    }
+  },
+  "loro_pooled_vs_unweighted": {
+    "convnext_tiny": {
+      "pooled": [
+        77.25,
+        0.53
+      ],
+      "unweighted_reg_mean": 69.59,
+      "across_region_sd": 7.33
+    },
+    "efficientnet_b0": {
+      "pooled": [
+        74.12,
+        1.59
+      ],
+      "unweighted_reg_mean": 68.17,
+      "across_region_sd": 5.32
+    },
+    "swin_t": {
+      "pooled": [
+        73.7,
+        2.93
+      ],
+      "unweighted_reg_mean": 69.2,
+      "across_region_sd": 7.31
+    },
+    "Zero-Param WC Rule": {
+      "pooled_mf1": 61.63,
+      "pooled_acc": 69.59,
+      "unweighted_reg_mean": 58.54,
+      "across_region_sd": 4.17,
+      "c_used": 1.0,
+      "per_class_f1": {
+        "OPEN_AGR": 73.5,
+        "PLOTTED_LAYOUT": 4.7,
+        "SPARSE_BUILT": 54.3,
+        "DENSE_URBAN": 87.2,
+        "WATER_WETLAND": 88.5
+      }
+    },
+    "ExG+Grad (6-feat Linear)": {
+      "pooled_mf1": 58.39,
+      "pooled_acc": 61.35,
+      "unweighted_reg_mean": 49.46,
+      "across_region_sd": 16.7,
+      "c_used": 25.0,
+      "per_class_f1": {
+        "OPEN_AGR": 55.4,
+        "PLOTTED_LAYOUT": 53.4,
+        "SPARSE_BUILT": 51.4,
+        "DENSE_URBAN": 81.0,
+        "WATER_WETLAND": 50.9
+      }
+    },
+    "ESA WorldCover (Linear)": {
+      "pooled_mf1": 69.8,
+      "pooled_acc": 71.72,
+      "unweighted_reg_mean": 64.3,
+      "across_region_sd": 8.18,
+      "c_used": 25.0,
+      "per_class_f1": {
+        "OPEN_AGR": 73.6,
+        "PLOTTED_LAYOUT": 40.1,
+        "SPARSE_BUILT": 59.4,
+        "DENSE_URBAN": 88.9,
+        "WATER_WETLAND": 87.0
+      }
+    },
+    "Frozen ResNet-18 Probe": {
+      "pooled_mf1": 64.77,
+      "pooled_acc": 68.71,
+      "unweighted_reg_mean": 57.83,
+      "across_region_sd": 5.38,
+      "c_used": 0.01,
+      "per_class_f1": {
+        "OPEN_AGR": 68.3,
+        "PLOTTED_LAYOUT": 51.7,
+        "SPARSE_BUILT": 56.9,
+        "DENSE_URBAN": 88.6,
+        "WATER_WETLAND": 58.4
+      }
+    },
+    "Frozen EffNet-B0 Probe": {
+      "pooled_mf1": 68.11,
+      "pooled_acc": 71.81,
+      "unweighted_reg_mean": 60.58,
+      "across_region_sd": 11.83,
+      "c_used": 0.01,
+      "per_class_f1": {
+        "OPEN_AGR": 73.5,
+        "PLOTTED_LAYOUT": 59.7,
+        "SPARSE_BUILT": 61.1,
+        "DENSE_URBAN": 87.0,
+        "WATER_WETLAND": 59.2
+      }
+    },
+    "Frozen ConvNeXt-T Probe": {
+      "pooled_mf1": 72.51,
+      "pooled_acc": 75.53,
+      "unweighted_reg_mean": 65.15,
+      "across_region_sd": 8.16,
+      "c_used": 0.01,
+      "per_class_f1": {
+        "OPEN_AGR": 77.8,
+        "PLOTTED_LAYOUT": 55.6,
+        "SPARSE_BUILT": 67.5,
+        "DENSE_URBAN": 90.6,
+        "WATER_WETLAND": 71.0
+      }
+    },
+    "Frozen Swin-Tiny Probe": {
+      "pooled_mf1": 72.19,
+      "pooled_acc": 74.82,
+      "unweighted_reg_mean": 64.47,
+      "across_region_sd": 10.35,
+      "c_used": 0.01,
+      "per_class_f1": {
+        "OPEN_AGR": 77.6,
+        "PLOTTED_LAYOUT": 52.2,
+        "SPARSE_BUILT": 64.0,
+        "DENSE_URBAN": 90.7,
+        "WATER_WETLAND": 76.6
+      }
+    },
+    "Swin-T Frozen + WC + DEM": {
+      "pooled_mf1": 70.54,
+      "pooled_acc": 73.94,
+      "unweighted_reg_mean": 66.4,
+      "across_region_sd": 12.53,
+      "c_used": 0.01,
+      "per_class_f1": {
+        "OPEN_AGR": 76.9,
+        "PLOTTED_LAYOUT": 50.9,
+        "SPARSE_BUILT": 62.8,
+        "DENSE_URBAN": 90.9,
+        "WATER_WETLAND": 71.2
+      }
+    },
+    "ConvNeXt-T Frozen + WC + DEM": {
+      "pooled_mf1": 73.64,
+      "pooled_acc": 76.33,
+      "unweighted_reg_mean": 65.83,
+      "across_region_sd": 9.09,
+      "c_used": 0.01,
+      "per_class_f1": {
+        "OPEN_AGR": 78.9,
+        "PLOTTED_LAYOUT": 57.5,
+        "SPARSE_BUILT": 68.3,
+        "DENSE_URBAN": 90.1,
+        "WATER_WETLAND": 73.4
+      }
+    }
+  },
+  "torch_num_threads": 10
+}

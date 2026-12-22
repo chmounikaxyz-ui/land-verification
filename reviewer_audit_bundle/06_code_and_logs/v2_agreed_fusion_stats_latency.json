@@ -1,0 +1,1588 @@
+{
+  "n_tiles": 1128,
+  "classes": [
+    "OPEN_AGR",
+    "PLOTTED_LAYOUT",
+    "SPARSE_BUILT",
+    "DENSE_URBAN",
+    "WATER_WETLAND"
+  ],
+  "summaries": {
+    "ExG+Grad (6-feat)": {
+      "acc": 71.01,
+      "bal_acc": 70.27,
+      "macro_f1": 68.66,
+      "mcc": 0.6291,
+      "ece": 0.0212,
+      "brier": 0.3944,
+      "per_class_f1": {
+        "OPEN_AGR": 65.08,
+        "PLOTTED_LAYOUT": 58.49,
+        "SPARSE_BUILT": 63.96,
+        "DENSE_URBAN": 88.22,
+        "WATER_WETLAND": 67.53
+      },
+      "cm": [
+        [
+          150,
+          55,
+          6,
+          0,
+          39
+        ],
+        [
+          42,
+          124,
+          24,
+          1,
+          14
+        ],
+        [
+          7,
+          36,
+          142,
+          29,
+          2
+        ],
+        [
+          0,
+          2,
+          50,
+          307,
+          0
+        ],
+        [
+          12,
+          2,
+          6,
+          0,
+          78
+        ]
+      ],
+      "acc_ci95": [
+        68.26,
+        73.49
+      ],
+      "macro_f1_ci95": [
+        65.67,
+        71.29
+      ]
+    },
+    "Spectral+Edge (18-feat)": {
+      "acc": 75.8,
+      "bal_acc": 74.28,
+      "macro_f1": 73.85,
+      "mcc": 0.6876,
+      "ece": 0.0278,
+      "brier": 0.3358,
+      "per_class_f1": {
+        "OPEN_AGR": 71.66,
+        "PLOTTED_LAYOUT": 61.24,
+        "SPARSE_BUILT": 69.75,
+        "DENSE_URBAN": 91.09,
+        "WATER_WETLAND": 75.49
+      },
+      "cm": [
+        [
+          177,
+          50,
+          4,
+          0,
+          19
+        ],
+        [
+          49,
+          128,
+          23,
+          0,
+          5
+        ],
+        [
+          5,
+          32,
+          151,
+          25,
+          3
+        ],
+        [
+          0,
+          1,
+          34,
+          322,
+          2
+        ],
+        [
+          13,
+          2,
+          5,
+          1,
+          77
+        ]
+      ],
+      "acc_ci95": [
+        73.23,
+        78.11
+      ],
+      "macro_f1_ci95": [
+        71.04,
+        76.36
+      ]
+    },
+    "ESA WorldCover 10m": {
+      "acc": 72.25,
+      "bal_acc": 71.79,
+      "macro_f1": 71.12,
+      "mcc": 0.6418,
+      "ece": 0.0437,
+      "brier": 0.377,
+      "per_class_f1": {
+        "OPEN_AGR": 70.22,
+        "PLOTTED_LAYOUT": 44.68,
+        "SPARSE_BUILT": 61.31,
+        "DENSE_URBAN": 90.17,
+        "WATER_WETLAND": 89.22
+      },
+      "cm": [
+        [
+          191,
+          46,
+          3,
+          0,
+          10
+        ],
+        [
+          84,
+          86,
+          30,
+          1,
+          4
+        ],
+        [
+          16,
+          45,
+          126,
+          29,
+          0
+        ],
+        [
+          0,
+          1,
+          36,
+          321,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          2,
+          91
+        ]
+      ],
+      "acc_ci95": [
+        69.68,
+        74.82
+      ],
+      "macro_f1_ci95": [
+        68.55,
+        73.53
+      ]
+    },
+    "WorldCover 10m + CopDEM 30m": {
+      "acc": 75.71,
+      "bal_acc": 75.09,
+      "macro_f1": 75.29,
+      "mcc": 0.6856,
+      "ece": 0.1053,
+      "brier": 0.358,
+      "per_class_f1": {
+        "OPEN_AGR": 76.44,
+        "PLOTTED_LAYOUT": 58.27,
+        "SPARSE_BUILT": 64.85,
+        "DENSE_URBAN": 88.36,
+        "WATER_WETLAND": 88.54
+      },
+      "cm": [
+        [
+          193,
+          49,
+          6,
+          0,
+          2
+        ],
+        [
+          47,
+          118,
+          37,
+          2,
+          1
+        ],
+        [
+          9,
+          27,
+          143,
+          35,
+          2
+        ],
+        [
+          0,
+          1,
+          39,
+          315,
+          4
+        ],
+        [
+          6,
+          5,
+          0,
+          2,
+          85
+        ]
+      ],
+      "acc_ci95": [
+        73.14,
+        78.1
+      ],
+      "macro_f1_ci95": [
+        72.71,
+        77.63
+      ]
+    },
+    "Frozen EffNet-B0 Probe": {
+      "acc": 79.17,
+      "bal_acc": 78.01,
+      "macro_f1": 78.34,
+      "mcc": 0.7304,
+      "ece": 0.0619,
+      "brier": 0.3045,
+      "per_class_f1": {
+        "OPEN_AGR": 80.7,
+        "PLOTTED_LAYOUT": 66.18,
+        "SPARSE_BUILT": 69.11,
+        "DENSE_URBAN": 89.99,
+        "WATER_WETLAND": 85.71
+      },
+      "cm": [
+        [
+          207,
+          38,
+          1,
+          0,
+          4
+        ],
+        [
+          35,
+          135,
+          29,
+          1,
+          5
+        ],
+        [
+          7,
+          28,
+          151,
+          29,
+          1
+        ],
+        [
+          1,
+          1,
+          38,
+          319,
+          0
+        ],
+        [
+          13,
+          1,
+          2,
+          1,
+          81
+        ]
+      ],
+      "acc_ci95": [
+        76.68,
+        81.47
+      ],
+      "macro_f1_ci95": [
+        75.7,
+        80.67
+      ]
+    },
+    "Frozen Swin-Tiny Probe": {
+      "acc": 79.96,
+      "bal_acc": 78.58,
+      "macro_f1": 78.96,
+      "mcc": 0.7407,
+      "ece": 0.0511,
+      "brier": 0.2868,
+      "per_class_f1": {
+        "OPEN_AGR": 82.63,
+        "PLOTTED_LAYOUT": 63.24,
+        "SPARSE_BUILT": 69.75,
+        "DENSE_URBAN": 91.96,
+        "WATER_WETLAND": 87.23
+      },
+      "cm": [
+        [
+          214,
+          30,
+          2,
+          0,
+          4
+        ],
+        [
+          42,
+          129,
+          31,
+          0,
+          3
+        ],
+        [
+          3,
+          40,
+          151,
+          22,
+          0
+        ],
+        [
+          1,
+          0,
+          31,
+          326,
+          1
+        ],
+        [
+          8,
+          4,
+          2,
+          2,
+          82
+        ]
+      ],
+      "acc_ci95": [
+        77.66,
+        82.27
+      ],
+      "macro_f1_ci95": [
+        76.46,
+        81.32
+      ]
+    },
+    "YOLOv8n-cls (FT)": {
+      "acc": 77.84,
+      "bal_acc": 75.39,
+      "macro_f1": 76.24,
+      "mcc": 0.712,
+      "ece": 0.0884,
+      "brier": 0.3321,
+      "per_class_f1": {
+        "OPEN_AGR": 78.39,
+        "PLOTTED_LAYOUT": 63.82,
+        "SPARSE_BUILT": 65.84,
+        "DENSE_URBAN": 90.11,
+        "WATER_WETLAND": 83.06
+      },
+      "cm": [
+        [
+          205,
+          36,
+          2,
+          0,
+          7
+        ],
+        [
+          45,
+          127,
+          31,
+          0,
+          2
+        ],
+        [
+          8,
+          28,
+          133,
+          47,
+          0
+        ],
+        [
+          1,
+          0,
+          21,
+          337,
+          0
+        ],
+        [
+          14,
+          2,
+          1,
+          5,
+          76
+        ]
+      ],
+      "acc_ci95": [
+        75.35,
+        80.32
+      ],
+      "macro_f1_ci95": [
+        73.49,
+        78.9
+      ]
+    },
+    "ResNet-18 (FT)": {
+      "acc": 76.6,
+      "bal_acc": 75.4,
+      "macro_f1": 75.1,
+      "mcc": 0.6969,
+      "ece": 0.0316,
+      "brier": 0.3138,
+      "per_class_f1": {
+        "OPEN_AGR": 75.05,
+        "PLOTTED_LAYOUT": 59.85,
+        "SPARSE_BUILT": 66.99,
+        "DENSE_URBAN": 90.83,
+        "WATER_WETLAND": 82.76
+      },
+      "cm": [
+        [
+          185,
+          50,
+          4,
+          0,
+          11
+        ],
+        [
+          41,
+          123,
+          34,
+          0,
+          7
+        ],
+        [
+          6,
+          31,
+          140,
+          37,
+          2
+        ],
+        [
+          1,
+          1,
+          24,
+          332,
+          1
+        ],
+        [
+          10,
+          1,
+          0,
+          3,
+          84
+        ]
+      ],
+      "acc_ci95": [
+        74.11,
+        78.99
+      ],
+      "macro_f1_ci95": [
+        72.49,
+        77.51
+      ]
+    },
+    "DenseNet-121 (FT)": {
+      "acc": 79.61,
+      "bal_acc": 79.34,
+      "macro_f1": 79.05,
+      "mcc": 0.7365,
+      "ece": 0.0378,
+      "brier": 0.2846,
+      "per_class_f1": {
+        "OPEN_AGR": 79.69,
+        "PLOTTED_LAYOUT": 65.05,
+        "SPARSE_BUILT": 69.54,
+        "DENSE_URBAN": 90.99,
+        "WATER_WETLAND": 90.0
+      },
+      "cm": [
+        [
+          206,
+          34,
+          2,
+          0,
+          8
+        ],
+        [
+          50,
+          134,
+          20,
+          0,
+          1
+        ],
+        [
+          8,
+          36,
+          145,
+          26,
+          1
+        ],
+        [
+          0,
+          1,
+          33,
+          323,
+          2
+        ],
+        [
+          3,
+          2,
+          1,
+          2,
+          90
+        ]
+      ],
+      "acc_ci95": [
+        77.22,
+        81.91
+      ],
+      "macro_f1_ci95": [
+        76.54,
+        81.39
+      ]
+    },
+    "EfficientNet-B0 (FT)": {
+      "acc": 81.65,
+      "bal_acc": 80.87,
+      "macro_f1": 80.52,
+      "mcc": 0.7625,
+      "ece": 0.0413,
+      "brier": 0.275,
+      "per_class_f1": {
+        "OPEN_AGR": 80.89,
+        "PLOTTED_LAYOUT": 69.9,
+        "SPARSE_BUILT": 72.68,
+        "DENSE_URBAN": 92.27,
+        "WATER_WETLAND": 86.83
+      },
+      "cm": [
+        [
+          199,
+          36,
+          3,
+          0,
+          12
+        ],
+        [
+          33,
+          144,
+          26,
+          0,
+          2
+        ],
+        [
+          5,
+          25,
+          149,
+          35,
+          2
+        ],
+        [
+          1,
+          0,
+          16,
+          340,
+          2
+        ],
+        [
+          4,
+          2,
+          0,
+          3,
+          89
+        ]
+      ],
+      "acc_ci95": [
+        79.26,
+        83.87
+      ],
+      "macro_f1_ci95": [
+        78.08,
+        82.89
+      ]
+    },
+    "ConvNeXt-Tiny (FT)": {
+      "acc": 80.85,
+      "bal_acc": 80.04,
+      "macro_f1": 80.27,
+      "mcc": 0.7525,
+      "ece": 0.0295,
+      "brier": 0.2675,
+      "per_class_f1": {
+        "OPEN_AGR": 82.47,
+        "PLOTTED_LAYOUT": 67.96,
+        "SPARSE_BUILT": 72.09,
+        "DENSE_URBAN": 90.88,
+        "WATER_WETLAND": 87.96
+      },
+      "cm": [
+        [
+          200,
+          41,
+          2,
+          0,
+          7
+        ],
+        [
+          26,
+          140,
+          38,
+          0,
+          1
+        ],
+        [
+          0,
+          24,
+          164,
+          28,
+          0
+        ],
+        [
+          0,
+          1,
+          33,
+          324,
+          1
+        ],
+        [
+          9,
+          1,
+          2,
+          2,
+          84
+        ]
+      ],
+      "acc_ci95": [
+        78.55,
+        83.24
+      ],
+      "macro_f1_ci95": [
+        77.77,
+        82.6
+      ]
+    },
+    "Swin-Tiny (FT)": {
+      "acc": 81.47,
+      "bal_acc": 80.22,
+      "macro_f1": 80.5,
+      "mcc": 0.7601,
+      "ece": 0.0478,
+      "brier": 0.2648,
+      "per_class_f1": {
+        "OPEN_AGR": 82.51,
+        "PLOTTED_LAYOUT": 68.64,
+        "SPARSE_BUILT": 73.18,
+        "DENSE_URBAN": 91.85,
+        "WATER_WETLAND": 86.32
+      },
+      "cm": [
+        [
+          210,
+          30,
+          3,
+          0,
+          7
+        ],
+        [
+          37,
+          139,
+          27,
+          0,
+          2
+        ],
+        [
+          1,
+          29,
+          161,
+          25,
+          0
+        ],
+        [
+          0,
+          1,
+          30,
+          327,
+          1
+        ],
+        [
+          11,
+          1,
+          3,
+          1,
+          82
+        ]
+      ],
+      "acc_ci95": [
+        79.08,
+        83.87
+      ],
+      "macro_f1_ci95": [
+        78.0,
+        82.92
+      ]
+    },
+    "EffNet-B0 (FT) + WC + DEM": {
+      "acc": 82.09,
+      "bal_acc": 81.46,
+      "macro_f1": 81.4,
+      "mcc": 0.7682,
+      "ece": 0.0259,
+      "brier": 0.2662,
+      "per_class_f1": {
+        "OPEN_AGR": 80.78,
+        "PLOTTED_LAYOUT": 67.67,
+        "SPARSE_BUILT": 75.29,
+        "DENSE_URBAN": 92.89,
+        "WATER_WETLAND": 90.36
+      },
+      "cm": [
+        [
+          206,
+          34,
+          3,
+          0,
+          7
+        ],
+        [
+          43,
+          135,
+          25,
+          0,
+          2
+        ],
+        [
+          5,
+          24,
+          163,
+          24,
+          0
+        ],
+        [
+          1,
+          0,
+          24,
+          333,
+          1
+        ],
+        [
+          5,
+          1,
+          2,
+          1,
+          89
+        ]
+      ],
+      "acc_ci95": [
+        79.79,
+        84.31
+      ],
+      "macro_f1_ci95": [
+        78.98,
+        83.66
+      ]
+    },
+    "ConvNeXt-T (FT) + WC + DEM": {
+      "acc": 82.18,
+      "bal_acc": 81.71,
+      "macro_f1": 81.71,
+      "mcc": 0.7693,
+      "ece": 0.0245,
+      "brier": 0.2498,
+      "per_class_f1": {
+        "OPEN_AGR": 83.69,
+        "PLOTTED_LAYOUT": 67.86,
+        "SPARSE_BUILT": 73.64,
+        "DENSE_URBAN": 91.52,
+        "WATER_WETLAND": 91.84
+      },
+      "cm": [
+        [
+          213,
+          30,
+          1,
+          0,
+          6
+        ],
+        [
+          40,
+          133,
+          31,
+          0,
+          1
+        ],
+        [
+          1,
+          24,
+          162,
+          29,
+          0
+        ],
+        [
+          1,
+          0,
+          28,
+          329,
+          1
+        ],
+        [
+          4,
+          0,
+          2,
+          2,
+          90
+        ]
+      ],
+      "acc_ci95": [
+        79.88,
+        84.4
+      ],
+      "macro_f1_ci95": [
+        79.23,
+        83.89
+      ]
+    },
+    "Swin-T (FT) + WC + DEM": {
+      "acc": 82.71,
+      "bal_acc": 81.98,
+      "macro_f1": 81.99,
+      "mcc": 0.7761,
+      "ece": 0.0168,
+      "brier": 0.2554,
+      "per_class_f1": {
+        "OPEN_AGR": 83.23,
+        "PLOTTED_LAYOUT": 69.19,
+        "SPARSE_BUILT": 75.51,
+        "DENSE_URBAN": 92.22,
+        "WATER_WETLAND": 89.8
+      },
+      "cm": [
+        [
+          211,
+          30,
+          3,
+          0,
+          6
+        ],
+        [
+          39,
+          137,
+          26,
+          0,
+          3
+        ],
+        [
+          1,
+          23,
+          165,
+          27,
+          0
+        ],
+        [
+          0,
+          1,
+          25,
+          332,
+          1
+        ],
+        [
+          6,
+          0,
+          2,
+          2,
+          88
+        ]
+      ],
+      "acc_ci95": [
+        80.41,
+        85.02
+      ],
+      "macro_f1_ci95": [
+        79.51,
+        84.4
+      ]
+    },
+    "Dual-Backbone (Swin+ConvNeXt)": {
+      "acc": 82.27,
+      "bal_acc": 81.29,
+      "macro_f1": 81.56,
+      "mcc": 0.7707,
+      "ece": 0.0281,
+      "brier": 0.2454,
+      "per_class_f1": {
+        "OPEN_AGR": 84.4,
+        "PLOTTED_LAYOUT": 71.25,
+        "SPARSE_BUILT": 73.5,
+        "DENSE_URBAN": 91.27,
+        "WATER_WETLAND": 87.37
+      },
+      "cm": [
+        [
+          211,
+          30,
+          2,
+          0,
+          7
+        ],
+        [
+          29,
+          145,
+          30,
+          0,
+          1
+        ],
+        [
+          0,
+          26,
+          165,
+          25,
+          0
+        ],
+        [
+          0,
+          1,
+          33,
+          324,
+          1
+        ],
+        [
+          10,
+          0,
+          3,
+          2,
+          83
+        ]
+      ],
+      "acc_ci95": [
+        79.96,
+        84.66
+      ],
+      "macro_f1_ci95": [
+        79.02,
+        83.89
+      ]
+    },
+    "Multimodal (Swin+ConvNeXt+WC+DEM)": {
+      "acc": 82.09,
+      "bal_acc": 81.09,
+      "macro_f1": 81.31,
+      "mcc": 0.768,
+      "ece": 0.0282,
+      "brier": 0.2525,
+      "per_class_f1": {
+        "OPEN_AGR": 83.69,
+        "PLOTTED_LAYOUT": 69.33,
+        "SPARSE_BUILT": 73.23,
+        "DENSE_URBAN": 91.77,
+        "WATER_WETLAND": 88.54
+      },
+      "cm": [
+        [
+          213,
+          28,
+          2,
+          0,
+          7
+        ],
+        [
+          36,
+          139,
+          29,
+          0,
+          1
+        ],
+        [
+          1,
+          27,
+          160,
+          28,
+          0
+        ],
+        [
+          0,
+          1,
+          28,
+          329,
+          1
+        ],
+        [
+          9,
+          1,
+          2,
+          1,
+          85
+        ]
+      ],
+      "acc_ci95": [
+        79.79,
+        84.31
+      ],
+      "macro_f1_ci95": [
+        78.87,
+        83.59
+      ]
+    }
+  },
+  "paired_tests": {
+    "Swin-Tiny (FT)": {
+      "ExG+Grad (6-feat)": {
+        "p_raw": 2.9658542283960885e-13,
+        "wins_ref": 192,
+        "wins_other": 74,
+        "delta_macro_f1": 11.85,
+        "delta_mf1_ci95": [
+          8.93,
+          14.93
+        ],
+        "delta_acc_ci95": [
+          7.71,
+          13.21
+        ],
+        "p_holm": 4.745366765433742e-12
+      },
+      "Spectral+Edge (18-feat)": {
+        "p_raw": 1.905176679481401e-05,
+        "wins_ref": 142,
+        "wins_other": 78,
+        "delta_macro_f1": 6.64,
+        "delta_mf1_ci95": [
+          3.87,
+          9.35
+        ],
+        "delta_acc_ci95": [
+          3.19,
+          8.16
+        ],
+        "p_holm": 0.0002667247351273961
+      },
+      "ESA WorldCover 10m": {
+        "p_raw": 1.586891460830957e-10,
+        "wins_ref": 185,
+        "wins_other": 81,
+        "delta_macro_f1": 9.37,
+        "delta_mf1_ci95": [
+          6.4,
+          12.3
+        ],
+        "delta_acc_ci95": [
+          6.38,
+          11.97
+        ],
+        "p_holm": 2.3803371912464356e-09
+      },
+      "WorldCover 10m + CopDEM 30m": {
+        "p_raw": 5.624686518180989e-05,
+        "wins_ref": 160,
+        "wins_other": 95,
+        "delta_macro_f1": 5.19,
+        "delta_mf1_ci95": [
+          2.2,
+          8.13
+        ],
+        "delta_acc_ci95": [
+          2.93,
+          8.42
+        ],
+        "p_holm": 0.0007312092473635286
+      },
+      "Frozen EffNet-B0 Probe": {
+        "p_raw": 0.0709195590441608,
+        "wins_ref": 109,
+        "wins_other": 83,
+        "delta_macro_f1": 2.17,
+        "delta_mf1_ci95": [
+          -0.46,
+          4.71
+        ],
+        "delta_acc_ci95": [
+          -0.09,
+          4.79
+        ],
+        "p_holm": 0.709195590441608
+      },
+      "Frozen Swin-Tiny Probe": {
+        "p_raw": 0.20717984725922248,
+        "wins_ref": 89,
+        "wins_other": 72,
+        "delta_macro_f1": 1.52,
+        "delta_mf1_ci95": [
+          -0.94,
+          3.92
+        ],
+        "delta_acc_ci95": [
+          -0.8,
+          3.72
+        ],
+        "p_holm": 1.0
+      },
+      "YOLOv8n-cls (FT)": {
+        "p_raw": 0.002400072302527058,
+        "wins_ref": 108,
+        "wins_other": 67,
+        "delta_macro_f1": 4.25,
+        "delta_mf1_ci95": [
+          1.79,
+          6.7
+        ],
+        "delta_acc_ci95": [
+          1.24,
+          5.94
+        ],
+        "p_holm": 0.02640079532779764
+      },
+      "ResNet-18 (FT)": {
+        "p_raw": 9.993756535846836e-05,
+        "wins_ref": 125,
+        "wins_other": 70,
+        "delta_macro_f1": 5.41,
+        "delta_mf1_ci95": [
+          2.78,
+          8.0
+        ],
+        "delta_acc_ci95": [
+          2.39,
+          7.27
+        ],
+        "p_holm": 0.0011992507843016204
+      },
+      "DenseNet-121 (FT)": {
+        "p_raw": 0.12812621630749868,
+        "wins_ref": 97,
+        "wins_other": 76,
+        "delta_macro_f1": 1.42,
+        "delta_mf1_ci95": [
+          -1.14,
+          3.95
+        ],
+        "delta_acc_ci95": [
+          -0.44,
+          4.08
+        ],
+        "p_holm": 1.0
+      },
+      "EfficientNet-B0 (FT)": {
+        "p_raw": 0.9395993719521458,
+        "wins_ref": 86,
+        "wins_other": 88,
+        "delta_macro_f1": -0.05,
+        "delta_mf1_ci95": [
+          -2.61,
+          2.47
+        ],
+        "delta_acc_ci95": [
+          -2.57,
+          2.13
+        ],
+        "p_holm": 1.0
+      },
+      "ConvNeXt-Tiny (FT)": {
+        "p_raw": 0.6002946177102675,
+        "wins_ref": 69,
+        "wins_other": 62,
+        "delta_macro_f1": 0.22,
+        "delta_mf1_ci95": [
+          -1.91,
+          2.24
+        ],
+        "delta_acc_ci95": [
+          -1.51,
+          2.57
+        ],
+        "p_holm": 1.0
+      },
+      "EffNet-B0 (FT) + WC + DEM": {
+        "p_raw": 0.6464833446153442,
+        "wins_ref": 82,
+        "wins_other": 89,
+        "delta_macro_f1": -0.95,
+        "delta_mf1_ci95": [
+          -3.49,
+          1.69
+        ],
+        "delta_acc_ci95": [
+          -2.93,
+          1.77
+        ],
+        "p_holm": 1.0
+      },
+      "ConvNeXt-T (FT) + WC + DEM": {
+        "p_raw": 0.5264163099662331,
+        "wins_ref": 57,
+        "wins_other": 65,
+        "delta_macro_f1": -1.24,
+        "delta_mf1_ci95": [
+          -3.28,
+          0.84
+        ],
+        "delta_acc_ci95": [
+          -2.66,
+          1.15
+        ],
+        "p_holm": 1.0
+      },
+      "Swin-T (FT) + WC + DEM": {
+        "p_raw": 0.09795444051950737,
+        "wins_ref": 24,
+        "wins_other": 38,
+        "delta_macro_f1": -1.52,
+        "delta_mf1_ci95": [
+          -3.13,
+          0.15
+        ],
+        "delta_acc_ci95": [
+          -2.57,
+          0.09
+        ],
+        "p_holm": 0.8815899646755664
+      },
+      "Dual-Backbone (Swin+ConvNeXt)": {
+        "p_raw": 0.27167916606550335,
+        "wins_ref": 22,
+        "wins_other": 31,
+        "delta_macro_f1": -1.07,
+        "delta_mf1_ci95": [
+          -2.54,
+          0.28
+        ],
+        "delta_acc_ci95": [
+          -2.13,
+          0.44
+        ],
+        "p_holm": 1.0
+      },
+      "Multimodal (Swin+ConvNeXt+WC+DEM)": {
+        "p_raw": 0.48868297090314333,
+        "wins_ref": 34,
+        "wins_other": 41,
+        "delta_macro_f1": -0.82,
+        "delta_mf1_ci95": [
+          -2.45,
+          0.81
+        ],
+        "delta_acc_ci95": [
+          -2.13,
+          0.89
+        ],
+        "p_holm": 1.0
+      }
+    },
+    "Multimodal (Swin+ConvNeXt+WC+DEM)": {
+      "ExG+Grad (6-feat)": {
+        "p_raw": 2.1862351093535915e-15,
+        "wins_ref": 190,
+        "wins_other": 65,
+        "delta_macro_f1": 12.66,
+        "delta_mf1_ci95": [
+          9.92,
+          15.59
+        ],
+        "delta_acc_ci95": [
+          8.6,
+          13.83
+        ],
+        "p_holm": 3.4979761749657464e-14
+      },
+      "Spectral+Edge (18-feat)": {
+        "p_raw": 1.0228124739109477e-06,
+        "wins_ref": 140,
+        "wins_other": 69,
+        "delta_macro_f1": 7.46,
+        "delta_mf1_ci95": [
+          4.86,
+          10.14
+        ],
+        "delta_acc_ci95": [
+          3.9,
+          8.69
+        ],
+        "p_holm": 1.329656216084232e-05
+      },
+      "ESA WorldCover 10m": {
+        "p_raw": 5.336245138264906e-13,
+        "wins_ref": 176,
+        "wins_other": 65,
+        "delta_macro_f1": 10.18,
+        "delta_mf1_ci95": [
+          7.36,
+          12.99
+        ],
+        "delta_acc_ci95": [
+          7.27,
+          12.41
+        ],
+        "p_holm": 8.004367707397359e-12
+      },
+      "WorldCover 10m + CopDEM 30m": {
+        "p_raw": 8.573478126530349e-07,
+        "wins_ref": 142,
+        "wins_other": 70,
+        "delta_macro_f1": 6.01,
+        "delta_mf1_ci95": [
+          3.26,
+          8.75
+        ],
+        "delta_acc_ci95": [
+          3.81,
+          8.87
+        ],
+        "p_holm": 1.2002869377142489e-05
+      },
+      "Frozen EffNet-B0 Probe": {
+        "p_raw": 0.01591992565241911,
+        "wins_ref": 105,
+        "wins_other": 72,
+        "delta_macro_f1": 2.99,
+        "delta_mf1_ci95": [
+          0.55,
+          5.43
+        ],
+        "delta_acc_ci95": [
+          0.62,
+          5.23
+        ],
+        "p_holm": 0.1591992565241911
+      },
+      "Frozen Swin-Tiny Probe": {
+        "p_raw": 0.05831193147429581,
+        "wins_ref": 86,
+        "wins_other": 62,
+        "delta_macro_f1": 2.34,
+        "delta_mf1_ci95": [
+          0.0,
+          4.59
+        ],
+        "delta_acc_ci95": [
+          -0.09,
+          4.26
+        ],
+        "p_holm": 0.46649545179436647
+      },
+      "YOLOv8n-cls (FT)": {
+        "p_raw": 0.00024148706257992375,
+        "wins_ref": 107,
+        "wins_other": 59,
+        "delta_macro_f1": 5.06,
+        "delta_mf1_ci95": [
+          2.59,
+          7.4
+        ],
+        "delta_acc_ci95": [
+          2.04,
+          6.47
+        ],
+        "p_holm": 0.002656357688379161
+      },
+      "ResNet-18 (FT)": {
+        "p_raw": 1.124748267957286e-05,
+        "wins_ref": 129,
+        "wins_other": 67,
+        "delta_macro_f1": 6.23,
+        "delta_mf1_ci95": [
+          3.65,
+          8.79
+        ],
+        "delta_acc_ci95": [
+          3.1,
+          7.98
+        ],
+        "p_holm": 0.0001349697921548743
+      },
+      "DenseNet-121 (FT)": {
+        "p_raw": 0.0357990157190586,
+        "wins_ref": 97,
+        "wins_other": 69,
+        "delta_macro_f1": 2.24,
+        "delta_mf1_ci95": [
+          -0.1,
+          4.64
+        ],
+        "delta_acc_ci95": [
+          0.27,
+          4.7
+        ],
+        "p_holm": 0.3221911414715274
+      },
+      "EfficientNet-B0 (FT)": {
+        "p_raw": 0.7511907919533751,
+        "wins_ref": 82,
+        "wins_other": 77,
+        "delta_macro_f1": 0.77,
+        "delta_mf1_ci95": [
+          -1.75,
+          3.04
+        ],
+        "delta_acc_ci95": [
+          -1.86,
+          2.48
+        ],
+        "p_holm": 1.0
+      },
+      "ConvNeXt-Tiny (FT)": {
+        "p_raw": 0.16544051293398968,
+        "wins_ref": 51,
+        "wins_other": 37,
+        "delta_macro_f1": 1.04,
+        "delta_mf1_ci95": [
+          -0.69,
+          2.68
+        ],
+        "delta_acc_ci95": [
+          -0.44,
+          2.84
+        ],
+        "p_holm": 1.0
+      },
+      "Swin-Tiny (FT)": {
+        "p_raw": 0.48868297090314333,
+        "wins_ref": 41,
+        "wins_other": 34,
+        "delta_macro_f1": 0.82,
+        "delta_mf1_ci95": [
+          -0.81,
+          2.45
+        ],
+        "delta_acc_ci95": [
+          -0.89,
+          2.13
+        ],
+        "p_holm": 1.0
+      },
+      "EffNet-B0 (FT) + WC + DEM": {
+        "p_raw": 1.0,
+        "wins_ref": 71,
+        "wins_other": 71,
+        "delta_macro_f1": -0.13,
+        "delta_mf1_ci95": [
+          -2.42,
+          2.13
+        ],
+        "delta_acc_ci95": [
+          -2.13,
+          2.04
+        ],
+        "p_holm": 1.0
+      },
+      "ConvNeXt-T (FT) + WC + DEM": {
+        "p_raw": 1.0,
+        "wins_ref": 30,
+        "wins_other": 31,
+        "delta_macro_f1": -0.42,
+        "delta_mf1_ci95": [
+          -1.97,
+          1.03
+        ],
+        "delta_acc_ci95": [
+          -1.42,
+          1.24
+        ],
+        "p_holm": 1.0
+      },
+      "Swin-T (FT) + WC + DEM": {
+        "p_raw": 0.4010619910279374,
+        "wins_ref": 22,
+        "wins_other": 29,
+        "delta_macro_f1": -0.7,
+        "delta_mf1_ci95": [
+          -2.1,
+          0.74
+        ],
+        "delta_acc_ci95": [
+          -1.77,
+          0.53
+        ],
+        "p_holm": 1.0
+      },
+      "Dual-Backbone (Swin+ConvNeXt)": {
+        "p_raw": 0.8829959121223965,
+        "wins_ref": 22,
+        "wins_other": 24,
+        "delta_macro_f1": -0.25,
+        "delta_mf1_ci95": [
+          -1.47,
+          0.99
+        ],
+        "delta_acc_ci95": [
+          -1.33,
+          0.98
+        ],
+        "p_holm": 1.0
+      }
+    }
+  },
+  "region_oof_breakdown": {
+    "Eluru_Kolleru": {
+      "n": 109,
+      "swin_acc": 91.74,
+      "swin_mf1": 77.78,
+      "multimodal_acc": 89.91,
+      "multimodal_mf1": 65.72
+    },
+    "Kurnool": {
+      "n": 100,
+      "swin_acc": 76.0,
+      "swin_mf1": 58.66,
+      "multimodal_acc": 74.0,
+      "multimodal_mf1": 50.71
+    },
+    "Rajahmundry_Kakinada": {
+      "n": 164,
+      "swin_acc": 85.37,
+      "swin_mf1": 82.96,
+      "multimodal_acc": 87.8,
+      "multimodal_mf1": 87.03
+    },
+    "Tirupati": {
+      "n": 133,
+      "swin_acc": 86.47,
+      "swin_mf1": 83.92,
+      "multimodal_acc": 83.46,
+      "multimodal_mf1": 81.46
+    },
+    "Visakhapatnam": {
+      "n": 243,
+      "swin_acc": 81.48,
+      "swin_mf1": 76.44,
+      "multimodal_acc": 84.36,
+      "multimodal_mf1": 80.48
+    },
+    "Vja_Amaravati_Guntur": {
+      "n": 379,
+      "swin_acc": 76.52,
+      "swin_mf1": 60.81,
+      "multimodal_acc": 77.57,
+      "multimodal_mf1": 61.5
+    }
+  },
+  "cpu_latency": {
+    "efficientnet_b0": {
+      "mean_ms": 71.4,
+      "sd_ms": 7.8,
+      "range_ms": [
+        55.5,
+        88.6
+      ]
+    },
+    "convnext_tiny": {
+      "mean_ms": 152.2,
+      "sd_ms": 10.0,
+      "range_ms": [
+        143.4,
+        182.4
+      ]
+    },
+    "swin_t": {
+      "mean_ms": 297.3,
+      "sd_ms": 20.6,
+      "range_ms": [
+        258.8,
+        328.8
+      ]
+    }
+  }
+}

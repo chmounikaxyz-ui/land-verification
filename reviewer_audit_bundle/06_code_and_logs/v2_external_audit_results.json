@@ -1,0 +1,82 @@
+{
+  "n_labeled": 250,
+  "n_valid_dual": 250,
+  "n_ext_skipped": 0,
+  "external_annotator": "External_Annotator",
+  "reliability": {
+    "vs_agreed": {
+      "acc": 83.6,
+      "kappa": 0.795,
+      "kappa_ci95": [
+        0.7344,
+        0.8497
+      ],
+      "nonwater_kw": 0.9307,
+      "per_class_kappa": {
+        "OPEN_AGR": 0.7382,
+        "PLOTTED_LAYOUT": 0.6793,
+        "SPARSE_BUILT": 0.768,
+        "DENSE_URBAN": 0.9361,
+        "WATER_WETLAND": 0.8565
+      }
+    },
+    "vs_pass1": {
+      "acc": 74.3,
+      "kappa": 0.677
+    },
+    "vs_pass2": {
+      "acc": 79.6,
+      "kappa": 0.7454
+    }
+  },
+  "models_on_external": {
+    "ExG+Grad (6-feat)": {
+      "ext_acc": 70.4,
+      "ext_mf1": 70.38,
+      "ext_mcc": 0.6295,
+      "ext_plot_f1": 60.9
+    },
+    "ESA WorldCover 10m (Linear)": {
+      "ext_acc": 72.0,
+      "ext_mf1": 71.77,
+      "ext_mcc": 0.6528,
+      "ext_plot_f1": 54.7
+    },
+    "Frozen Swin-T Probe": {
+      "ext_acc": 81.2,
+      "ext_mf1": 81.11,
+      "ext_mcc": 0.7678,
+      "ext_plot_f1": 73.5
+    },
+    "EfficientNet-B0 (FT)": {
+      "ext_acc": 80.0,
+      "ext_mf1": 79.74,
+      "ext_mcc": 0.7519,
+      "ext_plot_f1": 75.2
+    },
+    "ConvNeXt-Tiny (FT)": {
+      "ext_acc": 81.6,
+      "ext_mf1": 81.56,
+      "ext_mcc": 0.7713,
+      "ext_plot_f1": 76.5
+    },
+    "Swin-Tiny (FT)": {
+      "ext_acc": 83.2,
+      "ext_mf1": 83.09,
+      "ext_mcc": 0.7936,
+      "ext_plot_f1": 82.1
+    },
+    "Dual (Swin+ConvNeXt)": {
+      "ext_acc": 84.8,
+      "ext_mf1": 84.72,
+      "ext_mcc": 0.812,
+      "ext_plot_f1": 82.6
+    },
+    "Swin-T+WC+DEM": {
+      "ext_acc": 82.4,
+      "ext_mf1": 82.18,
+      "ext_mcc": 0.7832,
+      "ext_plot_f1": 76.2
+    }
+  }
+}

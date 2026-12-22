@@ -1,0 +1,1651 @@
+{
+  "n_tiles": 1128,
+  "classes": [
+    "OPEN_AGR",
+    "PLOTTED_LAYOUT",
+    "SPARSE_BUILT",
+    "DENSE_URBAN",
+    "WATER_WETLAND"
+  ],
+  "models": {
+    "ExG+Grad (6-feat Linear)": {
+      "acc": 71.01,
+      "bal_acc": 70.27,
+      "macro_f1": 68.66,
+      "weighted_f1": 71.24,
+      "mcc": 0.6291,
+      "per_class_f1": {
+        "OPEN_AGR": 65.08,
+        "PLOTTED_LAYOUT": 58.49,
+        "SPARSE_BUILT": 63.96,
+        "DENSE_URBAN": 88.22,
+        "WATER_WETLAND": 67.53
+      },
+      "cm": [
+        [
+          150,
+          55,
+          6,
+          0,
+          39
+        ],
+        [
+          42,
+          124,
+          24,
+          1,
+          14
+        ],
+        [
+          7,
+          36,
+          142,
+          29,
+          2
+        ],
+        [
+          0,
+          2,
+          50,
+          307,
+          0
+        ],
+        [
+          12,
+          2,
+          6,
+          0,
+          78
+        ]
+      ],
+      "acc_ci95": [
+        68.26,
+        73.49
+      ],
+      "macro_f1_ci95": [
+        65.67,
+        71.29
+      ],
+      "fold_macro_f1_mean_sd": [
+        68.53,
+        1.76
+      ],
+      "chosen_cs": [
+        5.0,
+        25.0,
+        25.0,
+        25.0,
+        25.0
+      ]
+    },
+    "Spectral+Edge (18-feat Linear)": {
+      "acc": 75.8,
+      "bal_acc": 74.28,
+      "macro_f1": 73.85,
+      "weighted_f1": 75.92,
+      "mcc": 0.6876,
+      "per_class_f1": {
+        "OPEN_AGR": 71.66,
+        "PLOTTED_LAYOUT": 61.24,
+        "SPARSE_BUILT": 69.75,
+        "DENSE_URBAN": 91.09,
+        "WATER_WETLAND": 75.49
+      },
+      "cm": [
+        [
+          177,
+          50,
+          4,
+          0,
+          19
+        ],
+        [
+          49,
+          128,
+          23,
+          0,
+          5
+        ],
+        [
+          5,
+          32,
+          151,
+          25,
+          3
+        ],
+        [
+          0,
+          1,
+          34,
+          322,
+          2
+        ],
+        [
+          13,
+          2,
+          5,
+          1,
+          77
+        ]
+      ],
+      "acc_ci95": [
+        73.23,
+        78.11
+      ],
+      "macro_f1_ci95": [
+        71.04,
+        76.36
+      ],
+      "fold_macro_f1_mean_sd": [
+        73.69,
+        4.37
+      ],
+      "chosen_cs": [
+        25.0,
+        25.0,
+        0.05,
+        25.0,
+        5.0
+      ]
+    },
+    "ESA WorldCover 10m (Linear)": {
+      "acc": 72.25,
+      "bal_acc": 71.79,
+      "macro_f1": 71.12,
+      "weighted_f1": 71.87,
+      "mcc": 0.6418,
+      "per_class_f1": {
+        "OPEN_AGR": 70.22,
+        "PLOTTED_LAYOUT": 44.68,
+        "SPARSE_BUILT": 61.31,
+        "DENSE_URBAN": 90.17,
+        "WATER_WETLAND": 89.22
+      },
+      "cm": [
+        [
+          191,
+          46,
+          3,
+          0,
+          10
+        ],
+        [
+          84,
+          86,
+          30,
+          1,
+          4
+        ],
+        [
+          16,
+          45,
+          126,
+          29,
+          0
+        ],
+        [
+          0,
+          1,
+          36,
+          321,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          2,
+          91
+        ]
+      ],
+      "acc_ci95": [
+        69.68,
+        74.82
+      ],
+      "macro_f1_ci95": [
+        68.55,
+        73.53
+      ],
+      "fold_macro_f1_mean_sd": [
+        71.04,
+        2.21
+      ],
+      "chosen_cs": [
+        25.0,
+        1.0,
+        0.05,
+        25.0,
+        25.0
+      ]
+    },
+    "ESA WorldCover 10m (HGBT)": {
+      "acc": 72.96,
+      "bal_acc": 72.61,
+      "macro_f1": 72.49,
+      "weighted_f1": 73.0,
+      "mcc": 0.6516,
+      "per_class_f1": {
+        "OPEN_AGR": 73.33,
+        "PLOTTED_LAYOUT": 48.04,
+        "SPARSE_BUILT": 62.71,
+        "DENSE_URBAN": 88.67,
+        "WATER_WETLAND": 89.69
+      },
+      "cm": [
+        [
+          187,
+          49,
+          10,
+          0,
+          4
+        ],
+        [
+          61,
+          92,
+          48,
+          1,
+          3
+        ],
+        [
+          6,
+          35,
+          148,
+          26,
+          1
+        ],
+        [
+          0,
+          0,
+          49,
+          309,
+          1
+        ],
+        [
+          6,
+          2,
+          1,
+          2,
+          87
+        ]
+      ],
+      "acc_ci95": [
+        70.48,
+        75.44
+      ],
+      "macro_f1_ci95": [
+        69.9,
+        74.94
+      ],
+      "fold_macro_f1_mean_sd": [
+        72.28,
+        3.55
+      ]
+    },
+    "WorldCover 10m + CopDEM 30m (HGBT)": {
+      "acc": 75.71,
+      "bal_acc": 75.09,
+      "macro_f1": 75.29,
+      "weighted_f1": 75.76,
+      "mcc": 0.6856,
+      "per_class_f1": {
+        "OPEN_AGR": 76.44,
+        "PLOTTED_LAYOUT": 58.27,
+        "SPARSE_BUILT": 64.85,
+        "DENSE_URBAN": 88.36,
+        "WATER_WETLAND": 88.54
+      },
+      "cm": [
+        [
+          193,
+          49,
+          6,
+          0,
+          2
+        ],
+        [
+          47,
+          118,
+          37,
+          2,
+          1
+        ],
+        [
+          9,
+          27,
+          143,
+          35,
+          2
+        ],
+        [
+          0,
+          1,
+          39,
+          315,
+          4
+        ],
+        [
+          6,
+          5,
+          0,
+          2,
+          85
+        ]
+      ],
+      "acc_ci95": [
+        73.14,
+        78.1
+      ],
+      "macro_f1_ci95": [
+        72.71,
+        77.63
+      ],
+      "fold_macro_f1_mean_sd": [
+        75.19,
+        3.98
+      ]
+    },
+    "Frozen ResNet-18 Probe": {
+      "acc": 75.35,
+      "bal_acc": 74.36,
+      "macro_f1": 74.52,
+      "weighted_f1": 75.46,
+      "mcc": 0.6811,
+      "per_class_f1": {
+        "OPEN_AGR": 77.45,
+        "PLOTTED_LAYOUT": 58.77,
+        "SPARSE_BUILT": 62.76,
+        "DENSE_URBAN": 88.64,
+        "WATER_WETLAND": 84.97
+      },
+      "cm": [
+        [
+          194,
+          44,
+          2,
+          0,
+          10
+        ],
+        [
+          43,
+          124,
+          36,
+          0,
+          2
+        ],
+        [
+          4,
+          40,
+          134,
+          37,
+          1
+        ],
+        [
+          0,
+          5,
+          38,
+          316,
+          0
+        ],
+        [
+          10,
+          4,
+          1,
+          1,
+          82
+        ]
+      ],
+      "acc_ci95": [
+        72.96,
+        77.75
+      ],
+      "macro_f1_ci95": [
+        71.91,
+        76.97
+      ],
+      "fold_macro_f1_mean_sd": [
+        74.32,
+        3.13
+      ],
+      "chosen_cs": [
+        0.01,
+        0.01,
+        0.05,
+        0.01,
+        0.01
+      ]
+    },
+    "Frozen EfficientNet-B0 Probe": {
+      "acc": 79.17,
+      "bal_acc": 78.01,
+      "macro_f1": 78.34,
+      "weighted_f1": 79.23,
+      "mcc": 0.7304,
+      "per_class_f1": {
+        "OPEN_AGR": 80.7,
+        "PLOTTED_LAYOUT": 66.18,
+        "SPARSE_BUILT": 69.11,
+        "DENSE_URBAN": 89.99,
+        "WATER_WETLAND": 85.71
+      },
+      "cm": [
+        [
+          207,
+          38,
+          1,
+          0,
+          4
+        ],
+        [
+          35,
+          135,
+          29,
+          1,
+          5
+        ],
+        [
+          7,
+          28,
+          151,
+          29,
+          1
+        ],
+        [
+          1,
+          1,
+          38,
+          319,
+          0
+        ],
+        [
+          13,
+          1,
+          2,
+          1,
+          81
+        ]
+      ],
+      "acc_ci95": [
+        76.68,
+        81.47
+      ],
+      "macro_f1_ci95": [
+        75.7,
+        80.67
+      ],
+      "fold_macro_f1_mean_sd": [
+        78.22,
+        4.94
+      ],
+      "chosen_cs": [
+        0.01,
+        0.01,
+        0.01,
+        1.0,
+        0.2
+      ]
+    },
+    "Frozen ConvNeXt-Tiny Probe": {
+      "acc": 79.79,
+      "bal_acc": 78.33,
+      "macro_f1": 78.83,
+      "weighted_f1": 79.9,
+      "mcc": 0.7383,
+      "per_class_f1": {
+        "OPEN_AGR": 80.0,
+        "PLOTTED_LAYOUT": 64.42,
+        "SPARSE_BUILT": 71.89,
+        "DENSE_URBAN": 91.83,
+        "WATER_WETLAND": 86.02
+      },
+      "cm": [
+        [
+          204,
+          39,
+          1,
+          1,
+          5
+        ],
+        [
+          39,
+          134,
+          30,
+          0,
+          2
+        ],
+        [
+          4,
+          34,
+          156,
+          22,
+          0
+        ],
+        [
+          1,
+          1,
+          30,
+          326,
+          1
+        ],
+        [
+          12,
+          3,
+          1,
+          2,
+          80
+        ]
+      ],
+      "acc_ci95": [
+        77.3,
+        82.09
+      ],
+      "macro_f1_ci95": [
+        76.2,
+        81.25
+      ],
+      "fold_macro_f1_mean_sd": [
+        78.66,
+        4.93
+      ],
+      "chosen_cs": [
+        0.01,
+        0.05,
+        0.01,
+        0.01,
+        0.01
+      ]
+    },
+    "Frozen Swin-Tiny Probe": {
+      "acc": 79.96,
+      "bal_acc": 78.58,
+      "macro_f1": 78.96,
+      "weighted_f1": 80.01,
+      "mcc": 0.7407,
+      "per_class_f1": {
+        "OPEN_AGR": 82.63,
+        "PLOTTED_LAYOUT": 63.24,
+        "SPARSE_BUILT": 69.75,
+        "DENSE_URBAN": 91.96,
+        "WATER_WETLAND": 87.23
+      },
+      "cm": [
+        [
+          214,
+          30,
+          2,
+          0,
+          4
+        ],
+        [
+          42,
+          129,
+          31,
+          0,
+          3
+        ],
+        [
+          3,
+          40,
+          151,
+          22,
+          0
+        ],
+        [
+          1,
+          0,
+          31,
+          326,
+          1
+        ],
+        [
+          8,
+          4,
+          2,
+          2,
+          82
+        ]
+      ],
+      "acc_ci95": [
+        77.66,
+        82.27
+      ],
+      "macro_f1_ci95": [
+        76.46,
+        81.32
+      ],
+      "fold_macro_f1_mean_sd": [
+        78.84,
+        5.09
+      ],
+      "chosen_cs": [
+        0.01,
+        0.01,
+        0.2,
+        0.01,
+        0.2
+      ]
+    },
+    "Multimodal: Swin-T + WorldCover + DEM": {
+      "acc": 80.32,
+      "bal_acc": 78.97,
+      "macro_f1": 79.42,
+      "weighted_f1": 80.42,
+      "mcc": 0.7453,
+      "per_class_f1": {
+        "OPEN_AGR": 82.49,
+        "PLOTTED_LAYOUT": 64.27,
+        "SPARSE_BUILT": 70.4,
+        "DENSE_URBAN": 92.24,
+        "WATER_WETLAND": 87.7
+      },
+      "cm": [
+        [
+          212,
+          33,
+          1,
+          0,
+          4
+        ],
+        [
+          40,
+          134,
+          29,
+          0,
+          2
+        ],
+        [
+          3,
+          41,
+          151,
+          21,
+          0
+        ],
+        [
+          1,
+          0,
+          30,
+          327,
+          1
+        ],
+        [
+          8,
+          4,
+          2,
+          2,
+          82
+        ]
+      ],
+      "acc_ci95": [
+        78.01,
+        82.62
+      ],
+      "macro_f1_ci95": [
+        76.96,
+        81.73
+      ],
+      "fold_macro_f1_mean_sd": [
+        79.26,
+        4.33
+      ],
+      "chosen_cs": [
+        0.01,
+        0.01,
+        5.0,
+        0.01,
+        0.05
+      ]
+    },
+    "Multimodal: ConvNeXt-T + WorldCover + DEM": {
+      "acc": 79.52,
+      "bal_acc": 78.41,
+      "macro_f1": 78.77,
+      "weighted_f1": 79.62,
+      "mcc": 0.7349,
+      "per_class_f1": {
+        "OPEN_AGR": 80.0,
+        "PLOTTED_LAYOUT": 63.61,
+        "SPARSE_BUILT": 70.83,
+        "DENSE_URBAN": 91.55,
+        "WATER_WETLAND": 87.83
+      },
+      "cm": [
+        [
+          204,
+          39,
+          1,
+          1,
+          5
+        ],
+        [
+          41,
+          132,
+          30,
+          0,
+          2
+        ],
+        [
+          5,
+          35,
+          153,
+          23,
+          0
+        ],
+        [
+          1,
+          1,
+          31,
+          325,
+          1
+        ],
+        [
+          9,
+          3,
+          1,
+          2,
+          83
+        ]
+      ],
+      "acc_ci95": [
+        77.04,
+        81.91
+      ],
+      "macro_f1_ci95": [
+        76.18,
+        81.11
+      ],
+      "fold_macro_f1_mean_sd": [
+        78.66,
+        4.35
+      ],
+      "chosen_cs": [
+        0.01,
+        0.2,
+        0.05,
+        0.01,
+        0.01
+      ]
+    }
+  },
+  "loro_6region": {
+    "ExG+Grad (6-feat Linear)": {
+      "overall_oof": {
+        "acc": 61.35,
+        "bal_acc": 59.35,
+        "macro_f1": 58.39,
+        "weighted_f1": 61.99,
+        "mcc": 0.5079,
+        "per_class_f1": {
+          "OPEN_AGR": 55.36,
+          "PLOTTED_LAYOUT": 53.39,
+          "SPARSE_BUILT": 51.35,
+          "DENSE_URBAN": 80.95,
+          "WATER_WETLAND": 50.91
+        },
+        "cm": [
+          [
+            124,
+            70,
+            4,
+            0,
+            52
+          ],
+          [
+            40,
+            126,
+            26,
+            2,
+            11
+          ],
+          [
+            12,
+            48,
+            114,
+            39,
+            3
+          ],
+          [
+            0,
+            8,
+            79,
+            272,
+            0
+          ],
+          [
+            22,
+            15,
+            5,
+            0,
+            56
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 57.8,
+          "bal_acc": 46.53,
+          "macro_f1": 38.81
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 73.0,
+          "bal_acc": 64.93,
+          "macro_f1": 65.48
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 21.34,
+          "bal_acc": 33.29,
+          "macro_f1": 22.91
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 70.68,
+          "bal_acc": 67.67,
+          "macro_f1": 66.17
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 66.67,
+          "bal_acc": 50.22,
+          "macro_f1": 47.76
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 69.92,
+          "bal_acc": 62.11,
+          "macro_f1": 55.63
+        }
+      }
+    },
+    "Spectral+Edge (18-feat Linear)": {
+      "overall_oof": {
+        "acc": 66.05,
+        "bal_acc": 57.24,
+        "macro_f1": 57.04,
+        "weighted_f1": 65.5,
+        "mcc": 0.5594,
+        "per_class_f1": {
+          "OPEN_AGR": 59.34,
+          "PLOTTED_LAYOUT": 53.01,
+          "SPARSE_BUILT": 64.27,
+          "DENSE_URBAN": 90.63,
+          "WATER_WETLAND": 17.95
+        },
+        "cm": [
+          [
+            154,
+            70,
+            7,
+            0,
+            19
+          ],
+          [
+            43,
+            119,
+            28,
+            1,
+            14
+          ],
+          [
+            6,
+            38,
+            134,
+            30,
+            8
+          ],
+          [
+            0,
+            4,
+            28,
+            324,
+            3
+          ],
+          [
+            66,
+            13,
+            4,
+            1,
+            14
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 61.47,
+          "bal_acc": 52.21,
+          "macro_f1": 49.86
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 78.0,
+          "bal_acc": 57.24,
+          "macro_f1": 58.42
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 48.17,
+          "bal_acc": 38.22,
+          "macro_f1": 28.45
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 68.42,
+          "bal_acc": 61.41,
+          "macro_f1": 49.99
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 69.55,
+          "bal_acc": 51.77,
+          "macro_f1": 50.12
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 68.87,
+          "bal_acc": 62.49,
+          "macro_f1": 53.77
+        }
+      }
+    },
+    "ESA WorldCover 10m (Linear)": {
+      "overall_oof": {
+        "acc": 71.72,
+        "bal_acc": 71.55,
+        "macro_f1": 69.8,
+        "weighted_f1": 70.82,
+        "mcc": 0.6361,
+        "per_class_f1": {
+          "OPEN_AGR": 73.59,
+          "PLOTTED_LAYOUT": 40.11,
+          "SPARSE_BUILT": 59.38,
+          "DENSE_URBAN": 88.89,
+          "WATER_WETLAND": 87.04
+        },
+        "cm": [
+          [
+            202,
+            28,
+            4,
+            0,
+            16
+          ],
+          [
+            89,
+            72,
+            37,
+            2,
+            5
+          ],
+          [
+            8,
+            50,
+            125,
+            32,
+            1
+          ],
+          [
+            0,
+            2,
+            39,
+            316,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            2,
+            94
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 82.57,
+          "bal_acc": 61.57,
+          "macro_f1": 60.15
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 75.0,
+          "bal_acc": 68.16,
+          "macro_f1": 66.94
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 81.1,
+          "bal_acc": 79.43,
+          "macro_f1": 77.06
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 52.63,
+          "bal_acc": 54.37,
+          "macro_f1": 54.78
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 76.54,
+          "bal_acc": 70.67,
+          "macro_f1": 68.71
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 67.28,
+          "bal_acc": 65.76,
+          "macro_f1": 58.17
+        }
+      }
+    },
+    "Frozen ResNet-18 Probe": {
+      "overall_oof": {
+        "acc": 68.71,
+        "bal_acc": 63.34,
+        "macro_f1": 64.77,
+        "weighted_f1": 68.68,
+        "mcc": 0.5932,
+        "per_class_f1": {
+          "OPEN_AGR": 68.26,
+          "PLOTTED_LAYOUT": 51.73,
+          "SPARSE_BUILT": 56.88,
+          "DENSE_URBAN": 88.55,
+          "WATER_WETLAND": 58.44
+        },
+        "cm": [
+          [
+            171,
+            64,
+            7,
+            0,
+            8
+          ],
+          [
+            34,
+            112,
+            56,
+            1,
+            2
+          ],
+          [
+            5,
+            41,
+            126,
+            43,
+            1
+          ],
+          [
+            0,
+            3,
+            35,
+            321,
+            0
+          ],
+          [
+            41,
+            8,
+            3,
+            1,
+            45
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 66.97,
+          "bal_acc": 55.44,
+          "macro_f1": 53.44
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 74.0,
+          "bal_acc": 54.01,
+          "macro_f1": 54.87
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 70.12,
+          "bal_acc": 62.87,
+          "macro_f1": 61.68
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 66.17,
+          "bal_acc": 66.95,
+          "macro_f1": 53.21
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 74.49,
+          "bal_acc": 64.39,
+          "macro_f1": 66.76
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 64.38,
+          "bal_acc": 59.17,
+          "macro_f1": 57.01
+        }
+      }
+    },
+    "Frozen EfficientNet-B0 Probe": {
+      "overall_oof": {
+        "acc": 71.81,
+        "bal_acc": 66.77,
+        "macro_f1": 68.11,
+        "weighted_f1": 71.68,
+        "mcc": 0.6344,
+        "per_class_f1": {
+          "OPEN_AGR": 73.51,
+          "PLOTTED_LAYOUT": 59.7,
+          "SPARSE_BUILT": 61.14,
+          "DENSE_URBAN": 87.01,
+          "WATER_WETLAND": 59.21
+        },
+        "cm": [
+          [
+            197,
+            42,
+            5,
+            0,
+            6
+          ],
+          [
+            35,
+            120,
+            45,
+            2,
+            3
+          ],
+          [
+            7,
+            32,
+            140,
+            37,
+            0
+          ],
+          [
+            1,
+            0,
+            50,
+            308,
+            0
+          ],
+          [
+            46,
+            3,
+            2,
+            2,
+            45
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 60.55,
+          "bal_acc": 42.16,
+          "macro_f1": 39.57
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 77.0,
+          "bal_acc": 64.53,
+          "macro_f1": 63.7
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 71.95,
+          "bal_acc": 73.93,
+          "macro_f1": 70.79
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 71.43,
+          "bal_acc": 73.93,
+          "macro_f1": 56.67
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 78.6,
+          "bal_acc": 68.75,
+          "macro_f1": 71.96
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 69.39,
+          "bal_acc": 65.43,
+          "macro_f1": 60.79
+        }
+      }
+    },
+    "Frozen ConvNeXt-Tiny Probe": {
+      "overall_oof": {
+        "acc": 75.53,
+        "bal_acc": 72.28,
+        "macro_f1": 72.51,
+        "weighted_f1": 75.28,
+        "mcc": 0.6837,
+        "per_class_f1": {
+          "OPEN_AGR": 77.82,
+          "PLOTTED_LAYOUT": 55.61,
+          "SPARSE_BUILT": 67.55,
+          "DENSE_URBAN": 90.58,
+          "WATER_WETLAND": 70.97
+        },
+        "cm": [
+          [
+            207,
+            29,
+            2,
+            0,
+            12
+          ],
+          [
+            45,
+            104,
+            46,
+            0,
+            10
+          ],
+          [
+            4,
+            32,
+            153,
+            27,
+            0
+          ],
+          [
+            1,
+            1,
+            35,
+            322,
+            0
+          ],
+          [
+            25,
+            3,
+            1,
+            3,
+            66
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 75.23,
+          "bal_acc": 58.93,
+          "macro_f1": 58.55
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 77.0,
+          "bal_acc": 64.2,
+          "macro_f1": 66.1
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 79.88,
+          "bal_acc": 82.33,
+          "macro_f1": 79.7
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 79.7,
+          "bal_acc": 77.34,
+          "macro_f1": 61.74
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 76.13,
+          "bal_acc": 65.33,
+          "macro_f1": 67.4
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 71.5,
+          "bal_acc": 57.96,
+          "macro_f1": 57.41
+        }
+      }
+    },
+    "Frozen Swin-Tiny Probe": {
+      "overall_oof": {
+        "acc": 74.82,
+        "bal_acc": 71.38,
+        "macro_f1": 72.19,
+        "weighted_f1": 74.44,
+        "mcc": 0.6738,
+        "per_class_f1": {
+          "OPEN_AGR": 77.57,
+          "PLOTTED_LAYOUT": 52.15,
+          "SPARSE_BUILT": 63.96,
+          "DENSE_URBAN": 90.71,
+          "WATER_WETLAND": 76.57
+        },
+        "cm": [
+          [
+            211,
+            30,
+            3,
+            0,
+            6
+          ],
+          [
+            53,
+            97,
+            51,
+            0,
+            4
+          ],
+          [
+            6,
+            35,
+            142,
+            33,
+            0
+          ],
+          [
+            1,
+            0,
+            31,
+            327,
+            0
+          ],
+          [
+            23,
+            5,
+            1,
+            2,
+            67
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 74.31,
+          "bal_acc": 58.55,
+          "macro_f1": 52.28
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 77.0,
+          "bal_acc": 67.27,
+          "macro_f1": 68.68
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 79.27,
+          "bal_acc": 79.56,
+          "macro_f1": 74.93
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 76.69,
+          "bal_acc": 78.28,
+          "macro_f1": 61.86
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 81.89,
+          "bal_acc": 73.19,
+          "macro_f1": 75.78
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 67.28,
+          "bal_acc": 55.36,
+          "macro_f1": 53.27
+        }
+      }
+    },
+    "Multimodal: Swin-T + WorldCover + DEM": {
+      "overall_oof": {
+        "acc": 73.94,
+        "bal_acc": 69.23,
+        "macro_f1": 70.54,
+        "weighted_f1": 73.42,
+        "mcc": 0.6624,
+        "per_class_f1": {
+          "OPEN_AGR": 76.87,
+          "PLOTTED_LAYOUT": 50.95,
+          "SPARSE_BUILT": 62.75,
+          "DENSE_URBAN": 90.86,
+          "WATER_WETLAND": 71.25
+        },
+        "cm": [
+          [
+            216,
+            28,
+            3,
+            0,
+            3
+          ],
+          [
+            56,
+            94,
+            53,
+            0,
+            2
+          ],
+          [
+            6,
+            38,
+            139,
+            33,
+            0
+          ],
+          [
+            1,
+            0,
+            30,
+            328,
+            0
+          ],
+          [
+            33,
+            4,
+            2,
+            2,
+            57
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 66.06,
+          "bal_acc": 54.74,
+          "macro_f1": 47.92
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 79.0,
+          "bal_acc": 67.9,
+          "macro_f1": 70.78
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 78.66,
+          "bal_acc": 79.91,
+          "macro_f1": 75.37
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 75.94,
+          "bal_acc": 78.11,
+          "macro_f1": 76.67
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 81.07,
+          "bal_acc": 72.16,
+          "macro_f1": 74.44
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 67.55,
+          "bal_acc": 55.65,
+          "macro_f1": 53.2
+        }
+      }
+    },
+    "Multimodal: ConvNeXt-T + WorldCover + DEM": {
+      "overall_oof": {
+        "acc": 76.33,
+        "bal_acc": 73.02,
+        "macro_f1": 73.64,
+        "weighted_f1": 76.06,
+        "mcc": 0.6944,
+        "per_class_f1": {
+          "OPEN_AGR": 78.9,
+          "PLOTTED_LAYOUT": 57.45,
+          "SPARSE_BUILT": 68.27,
+          "DENSE_URBAN": 90.11,
+          "WATER_WETLAND": 73.45
+        },
+        "cm": [
+          [
+            215,
+            26,
+            2,
+            0,
+            7
+          ],
+          [
+            48,
+            106,
+            44,
+            0,
+            7
+          ],
+          [
+            4,
+            28,
+            156,
+            28,
+            0
+          ],
+          [
+            1,
+            1,
+            38,
+            319,
+            0
+          ],
+          [
+            27,
+            3,
+            1,
+            2,
+            65
+          ]
+        ]
+      },
+      "by_region": {
+        "Eluru_Kolleru": {
+          "n": 109,
+          "acc": 76.15,
+          "bal_acc": 58.95,
+          "macro_f1": 56.76
+        },
+        "Kurnool": {
+          "n": 100,
+          "acc": 78.0,
+          "bal_acc": 65.54,
+          "macro_f1": 67.46
+        },
+        "Rajahmundry_Kakinada": {
+          "n": 164,
+          "acc": 81.1,
+          "bal_acc": 83.87,
+          "macro_f1": 81.62
+        },
+        "Tirupati": {
+          "n": 133,
+          "acc": 81.2,
+          "bal_acc": 79.72,
+          "macro_f1": 63.38
+        },
+        "Visakhapatnam": {
+          "n": 243,
+          "acc": 76.54,
+          "bal_acc": 65.82,
+          "macro_f1": 68.11
+        },
+        "Vja_Amaravati_Guntur": {
+          "n": 379,
+          "acc": 72.03,
+          "bal_acc": 58.39,
+          "macro_f1": 57.63
+        }
+      }
+    }
+  },
+  "mcnemar_vs_top": {
+    "ExG+Grad (6-feat Linear)": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 4.01449792826597e-10,
+      "top_wins": 194,
+      "other_wins": 89
+    },
+    "Spectral+Edge (18-feat Linear)": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 0.0009124227083924228,
+      "top_wins": 140,
+      "other_wins": 89
+    },
+    "ESA WorldCover 10m (Linear)": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 6.129306133565314e-08,
+      "top_wins": 186,
+      "other_wins": 95
+    },
+    "ESA WorldCover 10m (HGBT)": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 1.0065645267569905e-06,
+      "top_wins": 184,
+      "other_wins": 101
+    },
+    "WorldCover 10m + CopDEM 30m (HGBT)": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 0.0012696680833179069,
+      "top_wins": 152,
+      "other_wins": 100
+    },
+    "Frozen ResNet-18 Probe": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 9.129815585318742e-05,
+      "top_wins": 128,
+      "other_wins": 72
+    },
+    "Frozen EfficientNet-B0 Probe": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 0.3827845942503986,
+      "top_wins": 101,
+      "other_wins": 88
+    },
+    "Frozen ConvNeXt-Tiny Probe": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 0.6945673674329714,
+      "top_wins": 84,
+      "other_wins": 78
+    },
+    "Frozen Swin-Tiny Probe": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 0.557197093963623,
+      "top_wins": 15,
+      "other_wins": 11
+    },
+    "Multimodal: ConvNeXt-T + WorldCover + DEM": {
+      "vs": "Multimodal: Swin-T + WorldCover + DEM",
+      "p_value": 0.5335448936308476,
+      "top_wins": 87,
+      "other_wins": 78
+    }
+  }
+}
