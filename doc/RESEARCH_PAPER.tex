@@ -2,234 +2,407 @@
 \IEEEoverridecommandlockouts
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{hyperref}
-
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{url}
 
 \begin{document}
 
-\title{Intelligent Land Verification and Valuation System}
+\title{Spatial-Block and Cross-Regional Benchmarking of Peri-Urban Land-Use Models Across Andhra Pradesh}
 
 \author{
-\IEEEauthorblockN{G. Shobana$^{1,*}$}
-\IEEEauthorblockA{\textit{Professor, Dept. of CSE} \\
-\textit{NRI Institute of Technology}\\
-Agiripalli-521212, Vijayawada, AP, India \\
+\IEEEauthorblockN{1\textsuperscript{st} G. Shobana*}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Dr. RVR NRI Institute of Technology, Deemed to be University}\\
+Agiripalli-521212, Vijayawada, Andhra Pradesh \\
 drgshobana@gmail.com}
 \and
-\IEEEauthorblockN{Vipparla Aruna$^{2,*}$}
-\IEEEauthorblockA{\textit{Professor, Dept. of CSE} \\
-\textit{NRI Institute of Technology}\\
-Agiripalli-521212, Vijayawada, AP, India \\
-Aruna.vipparla5@gmail.com}
+\IEEEauthorblockN{2\textsuperscript{nd} Vipparla Aruna*}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+\textit{Dr. RVR NRI Institute of Technology, Deemed to be University}\\
+Agiripalli-521212, Vijayawada, Andhra Pradesh \\
+Arunavipparla5@gmail.com}
 \and
-\IEEEauthorblockN{Chennuboina Mounika$^3$}
-\IEEEauthorblockA{\textit{B.Tech Student, Dept. of CSE} \\
+\IEEEauthorblockN{3\textsuperscript{rd} Chennuboina Mounika}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
 \textit{NRI Institute of Technology}\\
-Agiripalli-521212, Vijayawada, AP, India \\
+Agiripalli-521212, Vijayawada, Andhra Pradesh \\
 chmounikaxyz@gmail.com}
 \and
-\IEEEauthorblockN{Arepalli Kalpana$^4$}
-\IEEEauthorblockA{\textit{B.Tech Student, Dept. of CSE} \\
+\IEEEauthorblockN{4\textsuperscript{th} Arepalli Kalpana}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
 \textit{NRI Institute of Technology}\\
-Agiripalli-521212, Vijayawada, AP, India \\
+Agiripalli-521212, Vijayawada, Andhra Pradesh \\
 kalpanaarepalli295@gmail.com}
 \and
-\IEEEauthorblockN{Achi Pavan Kumar$^5$}
-\IEEEauthorblockA{\textit{B.Tech Student, Dept. of CSE} \\
+\IEEEauthorblockN{5\textsuperscript{th} Achi Pavan Kumar}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
 \textit{NRI Institute of Technology}\\
-Agiripalli-521212, Vijayawada, AP, India \\
+Agiripalli-521212, Vijayawada, Andhra Pradesh \\
 pavankumarachioo7@gmail.com}
+\thanks{*Corresponding authors (equal senior supervision and corresponding contacts).}
 }
 
 \maketitle
 
 \begin{abstract}
-Disputes regarding land ownership, unauthorized encroachment of parcels, risks of being in the flood plain area of a river basin, soil degradation, and improper market value evaluation are some of the problems faced in real estate governance, banking mortgage auditing, and city planning worldwide. Conventional land evaluation techniques involve manual field surveys and deed ledgers, with no consideration for any environmental risk associated with terrain conditions like river flood plains, soil fertility index, and development of road infrastructure in the area. This research proposes AI Insight: an intelligent land evaluation, verification, and environmental risk assessment system. The AI system consists of high-resolution satellite imagery and YOLOv8 object detection in computer vision, Optical Character Recognition (OCR) using deep learning for deed documents, GIS analysis of soil/elevation map, and Multimodal Large Language Model (MLLM). Satellite images and GIS layers evaluate the soil composition (NDVI, moisture, slope stability), environmental risks (flood plain, clearance from water bodies, landslide hazard), growth in infrastructure (National Highways, commercial areas), and cadastral survey boundaries. Due to the availability of public data and varied terrain, the proposed system was tested on a benchmark dataset of 2,940 survey tiles in Andhra Pradesh with an accuracy of 95.8\%.
+Peri-urban land transitions in South India---especially graded dirt-road plot subdivisions (plotted layouts) and seasonal village tanks---lack regionally validated aerial benchmarks. We introduce a dual-annotated morphology dataset of 1,132 Esri zoom-18 tiles across six targeted Andhra Pradesh corridors spanning five land-use classes, jointly adjudicated without model predictions into 1,128 Agreed labels (unweighted $\kappa = 0.6672$; 91.61\% Pass-2 match) and checked via a balanced 250-tile independent-rater audit ($\kappa = 0.7950$). This study evaluates morphological land-use classification rather than legal cadastral verification. Under historical unbuffered 5-fold spatial cross-validation---overoptimistic due to Fold~1--4 learning-rate tuning leakage and spatial proximity---fine-tuned networks and fusions reach 75.1\%--82.0\% macro-F1: \texttt{Swin-Tiny} (80.5\%) leads 2021 ESA WorldCover probes (71.1\%, with 51.1\% of that gap arising from unrepresented plotted layouts), while modern backbones (79.0\%--82.0\%) are not statistically separated. Applying a 1.5~km spatial exclusion buffer cuts frozen probes to 71.2\%--72.8\% (within 2.6 percentage points of buffered WorldCover) and leaves WorldCover+CopDEM below WorldCover Linear. Under unseen-region transfer, plotted-layout F1 remains modest for learned models (40.1\%--59.7\%, vs.\ 4.7\% zero-parameter rule), and \texttt{EfficientNet-B0} executes in 71.4~ms on CPU inside an unvalidated screening prototype.
 \end{abstract}
 
 \begin{IEEEkeywords}
-AI Insight, Intelligent Land Verification, Property Valuation, YOLOv8, Satellite Imagery Analysis, Encroachment Detection, Optical Character Recognition, Multimodal Reasoning, GIS Mapping, Fraud Detection.
+Peri-Urban Land Use, Spatial-Block Cross-Validation, Inter-Annotator Agreement, Swin Transformer, ConvNeXt, ESA WorldCover, Andhra Pradesh.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Land registration, legality of ownership certification, environment safety, and market appraising are some of the core components of economic and legal security in today's world. The process of urbanization and industrialization around major transport routes requires automation of remote land assessment.
+Rapid peri-urban growth across Andhra Pradesh (AP) converts paddy farmland into graded dirt-road subdivisions (\texttt{PLOTTED\_LAYOUT}) and alters seasonal village tanks (\textit{cheruvus}) and coastal wetlands (\texttt{WATER\_WETLAND}). Global Sentinel-2 benchmarks~\cite{helber2019,sumbul2019}, 10~m land-cover products~\cite{zanaga2022}, and econometric land-registry studies~\cite{deininger2012} do not evaluate sub-hectare peri-urban plot subdivisions in South India, where binary roof-presence checks miss vacant plotted grids. Because single-timestamp aerial tiles cannot verify legal layout approval or cadastral tank encroachment, a strictly morphological land-use benchmark is needed alongside open terrain priors such as Copernicus GLO-30 Digital Elevation Model (DEM)~\cite{copdem2024}.
 
-However, in transactions of property within land registries of different regions, there still persist problems such as invalidity of legal sale deeds, duplicate registration, land encroachment in flood plains, and arbitrary market price estimation of the land without development surroundings data. In the traditional process of land verification, there exists dependence on physical inspection of the property by the revenue surveyor, manual cross-reference of the legal sale deed, and historic ledger audit.
+We make three reproducible contributions (code, label manifests, and audit bundle at \url{https://github.com/chmounikaxyz-ui/land-verification/tree/main/reviewer_audit_bundle}): (1) a 5-class benchmark across six AP corridors dual-annotated independently by two authors ($\kappa=0.6672$), jointly adjudicated without model predictions across all 295 contested/single-skip tiles into 1,128 Agreed valid tiles alongside Pass-1 ($n=1,126$) and Pass-2 ($n=1,127$), and checked by one non-author ($n=250$ balanced tiles, $\kappa=0.7950$); (2) a 120-block spatial cross-validation (CV) audit pairing a 1.5~km exclusion buffer and 5-seed size-matched random-drop control with 5.0~km blocks, $\ge 1.0\,\text{km}$ interior/border splits, and 3-seed 6-region leave-one-region-out (LORO) transfer; and (3) a 3-way (Pass-1, Pass-2, Agreed) evaluation across handcrafted features, ESA WorldCover + DEM baselines, frozen ImageNet probes, five fine-tuned neural backbones plus YOLOv8n-cls, and multimodal meta-stackers, accompanied by an unvalidated engineering integration note.
 
-Recent developments in remote sensing with High-Resolution satellites, geographic information systems, and Artificial Intelligence have made automated remote land assessment possible. Multispectral satellite images can be used to remotely measure Soil Vegetation Index (NDVI), Terrain Elevation (DEM), flood plain risk zones, and urban road network development of surroundings.
+\section{Related Work}
+High-resolution aerial scene benchmarks such as AID~\cite{xia2017aid}, NWPU-RESISC45~\cite{cheng2017nwpu}, and Functional Map of the World (fMoW)~\cite{christie2018fmow} cover coarse global categories, while dedicated UAV/aerial studies target visible cadastral boundary delineation~\cite{fetai2021,crommelinck2019,metaferia2023,hong2021} and building footprint extraction~\cite{song2024,sirko2021} and Sentinel-2 benchmarks~\cite{helber2019,sumbul2019} operate at 10--20~m scale. In India, national 1:50,000 NRSC/Bhuvan thematic maps~\cite{nrsc2019} track decadal land cover yet merge emerging peri-urban layouts into agricultural fallow; global 10~m products such as 2021 ESA WorldCover~\cite{zanaga2022} and near-real-time Dynamic World~\cite{brown2022} (unbenchmarked here alongside Open Buildings~\cite{sirko2021}), paired with Copernicus DEM~\cite{copdem2024}, are constrained by coarse 10~m pixels, historical 2021 baseline vintage relative to later Esri fetches, and no plotted-layout class. Because random splits leak spatially autocorrelated neighboring tiles across folds~\cite{roberts2017}, spatially blocked CV and unseen-city LORO holdouts are essential.
 
-The proposed AI Insight solution integrates seven core functional capabilities:
-\begin{enumerate}
-    \item \textbf{Title Deed Document Parsing}: Extraction of Survey Numbers, Plot, Owner details through Deep OCR parsing.
-    \item \textbf{Satellite \& GIS Data Retrieval}: High resolution satellite tile retrieval of the locality through Remote Sensing Satellite APIs and OpenStreetMap (OSM) APIs.
-    \item \textbf{Computer Vision Encroachment Detection}: Fine tuning of YOLOv8 deep learning model for building detection, vehicle, fence breach, and land misuse inside survey area boundary.
-    \item \textbf{Soil Quality and Topography}: Derivation of NDVI vegetation index, soil moisture, digital elevation map (DEM) and soil stability from spatial datasets.
-    \item \textbf{Hazard Risk Assessment}: Research of river flood plain, canal buffer zone clearance, CRZ clearance, and industrial buffer zone.
-    \item \textbf{Indexing of Infrastructure Development}: Research of road network density, highway access index, and proximity to commercial centers and urban development indices.
-    \item \textbf{Multimodal Verification \& Valuation}: Developing a multimodal large language model (MLLM) for spatial textual reasoning for providing Land Verification, Valuation \& Risk Certificate. Empirical Validation is done based on regional data from Andhra Pradesh.
-\end{enumerate}
+While remote-sensing self-supervised transformers such as SatMAE~\cite{cong2022satmae} and Prithvi~\cite{jakubik2023prithvi} pretrain on multispectral or global Earth observation archives (left for future work alongside native 640~px evaluation), we benchmark accessible handcrafted Excess Green color indices (ExG)~\cite{woebbecke1995exg} and ImageNet-pretrained backbones spanning ResNet-18~\cite{he2016}, DenseNet-121~\cite{huang2017}, EfficientNet-B0~\cite{tan2019}, YOLO/YOLOv8~\cite{redmon2016,jocher2023}, Swin Transformer (Swin-Tiny)~\cite{liu2021swin}, and ConvNeXt-Tiny~\cite{liu2022convnext}, trained with AdamW~\cite{loshchilov2019} and single-cycle PyTorch \texttt{CosineAnnealingLR}~\cite{paszke2019} following the cosine schedule in~\cite{loshchilov2017sgdr} without warm restarts. Agreement uses unweighted and weighted Cohen's $\kappa$~\cite{cohen1960,cohen1968}, multiclass imbalance evaluation uses Matthews correlation coefficient (MCC)~\cite{matthews1975}, grouped CV and linear/histogram-gradient-boosting (HGBT) models use scikit-learn~\cite{pedregosa2011}, calibration follows Guo et al.~\cite{guo2017}, multiplicity control follows Holm~\cite{holm1979}, secondary per-block rank tests use Wilcoxon~\cite{wilcoxon1945}, and block-clustered bootstrap intervals~\cite{kunsch1989} replace independent-tile McNemar tests~\cite{mcnemar1947}.
 
-\section{Literature Review}
-The recent developments in computer vision, geospatial intelligence, and machine learning have brought about a revolution in the field of real estate valuation, boundary surveying, and environmental hazards assessment. The extant literature has been comprehensively reviewed in the context of three main domains covering 28 primary studies:
+\section{Dataset \& Annotation Protocol}
+\subsection{Six-Corridor Sampling, Class Precedence \& Reconciliation}
+We gathered 1,132 Esri World Imagery zoom-18 tiles ($640\times 640$~px, $\approx 364.8\,\text{m}\times 364.8\,\text{m}$ or $\approx 13.31\,\text{ha}$ at $0.57\,\text{m/px}$, $\approx 500\,\text{m}$ grid spacing; \texttt{fetch\_date} in \texttt{manifest.csv} recorded as 2026-12-16 for 764 tiles and blank for 368) across 17 author-chosen sub-grids in six corridors: Vja--Amaravati--Guntur (380), Visakhapatnam (243), Rajahmundry--Kakinada (164), Tirupati (136), Eluru--Kolleru (109), and Kurnool (100). Corridor proportions reflect targeted sampling rather than statewide prevalence, Esri capture dates vary per tile without cadastral ground truth, and dry seasonal tanks appear visually as \texttt{OPEN\_AGR}.
 
-\subsection{Satellite Remote Sensing \& Edge-Guided Boundary Segmentation}
-Boundary extraction and generation of cadastral maps through remote sensing datasets has been extensively investigated. An AI-enabled geospatial model which uses U-Net and SAM-LoRA (ViT-H) has been designed by Balamwar et al. \cite{balamwar2024} for boundary mapping, urban sprawl analysis, and valuation of land. Cui et al. \cite{cui2024} proposed an Edge-Guided Satellite Image Semantic Segmentation model that includes the use of Edge Graph Attention U-Net for segmenting building footprints, fields, roads, and water bodies to digitally appraise properties. Fetai et al. \cite{fetai2021} and Crommelinck et al. \cite{crommelinck2019} prove that CNN-based semantic segmentation gives much more accurate results than conventional image processing methods in the extraction of visible cadastral borders. Kirillov et al. \cite{kirillov2023} introduced the Segment Anything Model (SAM), Hu et al. \cite{hu2021} developed Low-Rank Adaptation (LoRA) technique for fine-tuning of domain specific satellite images, while Dosovitskiy et al. \cite{dosovitskiy2021} discussed vision transformers (ViT) for modeling long range spatial context. Shin et al. \cite{shin2023} used dual-stream deep neural networks with SAR images along with optical images, Rathore et al. \cite{rathore2024} used topological data analysis, Ahmed et al. \cite{ahmed2022} developed machine learning techniques for early satellite imagery encroachment detection, and Litjens et al. \cite{litjens2017} surveyed deep learning applications in geospatial imaging.
+Qualitative class definitions existed before annotation, whereas exact Table~I numeric thresholds and top-down precedence rules were finalized during post-Pass-2 reconciliation---contributing to initial disagreement on borderline layouts. Independently and blind to each other's labels, Annotator~1 skipped 6 cloudy/artifact tiles ($n=1,126$ valid; 308 \texttt{PLOTTED\_LAYOUT}) while Annotator~2 skipped 5 ($n=1,127$ valid; 200 \texttt{PLOTTED\_LAYOUT}---a 108-tile gap). All 308 Pass-1 \texttt{PLOTTED\_LAYOUT} tiles partition against Annotator~2 into 306 dual-valid outcomes (157 \texttt{PLOTTED\_LAYOUT}, 77 \texttt{OPEN\_AGR}, 64 \texttt{SPARSE\_BUILT}, 5 \texttt{DENSE\_URBAN}, 3 \texttt{WATER\_WETLAND}) plus 2 tiles marked \texttt{SKIPPED} by Annotator~2 ($306+2=308$).
 
-\subsection{Prediction of Real Estate Prices by Machine Learning Models}
-Real estate price prediction models based on machine learning algorithms perform better than statistical and regression-based approaches. Dhinesh and Ayyanathan \cite{dhinesh2025} developed an improved system for predicting real estate prices utilizing advanced machine learning models (XGBoost, LightGBM, and Artificial Neural Networks) with the help of location data in real time, reducing the MSE by 10-15\% and increasing the accuracy up to 95-99\%. In addition, Fan et al. \cite{fan2023} and Zhang et al. \cite{zhang2024} assessed the performance of gradient boosted decision tree models (XGBoost and LightGBM), demonstrating much higher speed and accuracy and better capability to model the non-linear interaction of features compared to traditional hedonic pricing models. Li et al. \cite{li2023} applied XGBoost for feature selection while using deep learning models, while Kucklick \& Müller \cite{kucklick2023} and Poursaeed et al. \cite{poursaeed2018} leveraged deep convolutional networks for detecting visual features from property images and satellite tiles. Khan et al. \cite{khan2024} used MobileNet and ResNet models for edge-device building footprint detection reaching 93\% accuracy. Shoaib et al. \cite{shoaib2023} used Random Forest and SVM models for boundary anomaly classification, Zitoune \& Arabov \cite{zitoune2024} confirmed gradient boosting superiority, and Alkahtani et al. \cite{alkahtani2023} deployed deep learning algorithms to identify spatial landmarks for property valuation.
+Across the 1,132 tiles, 837 had unanimous consensus (834 dual-valid class matches plus 3 mutual \texttt{SKIPPED} tiles), and 295 required joint adjudication ($1,132-837=295$)---comprising 290 dual-valid disagreements ($1,124-834$) plus 5 single-annotator skips (3 Pass-1 and 2 Pass-2 skips). Both authoring annotators (senior faculty Annotator~2 and student Annotator~1) inspected each of the 295 contested tiles side-by-side in \texttt{label\_tool.py} without model predictions and resolved labels by joint agreement after Pass-2 completion, adopting 81 Pass-1, 200 Pass-2, and 14 third-class labels (recovering 3 Pass-1 skips and moving 1 Pass-1 tile to \texttt{SKIPPED}) for $n=1,128$ Agreed valid tiles (4 \texttt{SKIPPED}). On $n=1,124$ dual-valid tiles, exact agreement is $834/1,124=74.20\%$, yielding our primary nominal statistic unweighted $\kappa=0.6672$~\cite{cohen1960} (expected agreement $p_e\approx 0.2245$); per-class one-vs-rest $\kappa$ spans 0.8478 (\texttt{DENSE\_URBAN}) and 0.8112 (\texttt{WATER\_WETLAND}) down to 0.6370 (\texttt{OPEN\_AGR}), 0.5505 (\texttt{SPARSE\_BUILT}), and 0.5185 on our focal \texttt{PLOTTED\_LAYOUT} class. Because the five morphological classes are non-ordinal, we report weighted $\kappa_w$ only as a secondary sensitivity check under an imposed approximate density ordering on $n=1,023$ non-water tiles (quadratic $\kappa_w=0.8888$~\cite{cohen1968}; linear 0.7922, which flatters boundary drift relative to unweighted $\kappa=0.6672$). Thus Agreed is heavily anchored on faculty Pass-2 ($1,037/1,132=91.61\%$ full-set match; $1,033/1,128=91.58\%$ on Agreed valid tiles) versus Pass-1 ($918/1,132=81.10\%$; $915/1,128=81.12\%$).
 
-\subsection{Environmental Hazard \& Spatial Context Modeling}
-It is essential to consider the incorporation of environmental and spatial factors into an automated system of land valuation. Distance to transport networks, commercial zones, and environmental factors largely influence property value, as mentioned by Gao et al. \cite{gao2022} and Brimble et al. \cite{brimble2020}. Measurement of environmental hazards and land-use changes was performed by Campos-Taberner et al. \cite{campos2020} using Sentinel-2 time-series images, whereas Rouse et al. \cite{rouse1974} utilized Normalized Difference Vegetation Index (NDVI) to eliminate seasonal vegetation noise. Manikantan \& Jaganathan \cite{manikantan2023} employed Graph Neural Networks (GNN) for modeling spatial topological relationships between parcel boundaries, Rajaprakash et al. \cite{rajaprakash2025} proposed a CNN-fuzzy inference hybrid system for spatial anomalies, while Lakhan et al. \cite{lakhan2023} studied federated learning with CNN-LSTM architectures for municipal land record privacy.
-
-\section{Proposed System Architecture}
-The proposed AI Insight solution presents an end-to-end multi-factor land validation, soil condition evaluation, environmental hazard analysis, and market valuation system comprising six main modules of the technical pipeline.
-
-\subsection{Data Ingestion \& Preprocessing Module}
-Input property survey geo-spatial data in terms of Latitude, Longitude coordinates along with official property title deeds in PDF/JPEG format, along with multi-spectral satellite image layers are used as raw inputs. Images are resized and normalized to a standard fixed resolution $640 \times 640 \times 3$ pixels.
-
-\subsection{Deed OCR and Feature Extraction Module}
-Application of an advanced OCR module that uses fine-tuned LayoutLM and Tesseract is done to extract information from digitized sale deeds. The extracted text strings are transformed into a condensed 2560-dimensional vector $F_{\text{OCR}} \in \mathbb{R}^{2560}$ and normalized using L2 normalization:
-\begin{equation}
-\hat{F}_{\text{OCR}} = \frac{F_{\text{OCR}}}{\|F_{\text{OCR}}\|_2}
-\end{equation}
-where $\|F_{\text{OCR}}\|_2 = \sqrt{\sum_{i=1}^{2560} F_i^2}$.
-
-\subsection{Computer Vision \& YOLOv8 Encroachment Engine}
-Employs YOLOv8 fine-tuned to a confidence level $\text{Conf} \ge 0.15$ to detect physical structures, illegal temporary structures, vehicles, fence breaches, and overlaps. Calculates Intersection over Union:
-\begin{equation}
-\text{IoU}(S, Z_{\text{deed}}) = \frac{|S \cap Z_{\text{deed}}|}{|S \cup Z_{\text{deed}}|}
-\end{equation}
-
-\subsection{Soil Quality \& Topography Analysis Module}
-Sentinel-2 multispectral imaging evaluates soil characteristics, vegetation cover, and soil moisture:
-\begin{equation}
-\text{NDVI} = \frac{\text{NIR} - \text{RED}}{\text{NIR} + \text{RED}}
-\end{equation}
-Soil stability index $S_{\text{soil}} = \lambda_1 M_{\text{soil}} + \lambda_2 (1 - S_{\text{slope}}) + \lambda_3 (1 - E_{\text{erosion}})$, where $\lambda_1 + \lambda_2 + \lambda_3 = 1$.
-
-\subsection{Environmental Hazard \& Highway Infrastructure Module}
-Environmental hazard risk score $R_{\text{env}} = w_1 F_{\text{flood}} + w_2 R_{\text{soil}} + w_3 E_{\text{erosion}}$, where $w_1 = 0.40, w_2 = 0.35, w_3 = 0.25$ satisfy $w_1 + w_2 + w_3 = 1$.
-
-Infrastructure development score $I_{\text{dev}}$ is evaluated as:
-\begin{equation}
-I_{\text{dev}} = \alpha \left( \frac{1}{1 + \ln(1 + D_{\text{highway}})} \right) + \beta \left( \frac{1}{1 + \ln(1 + D_{\text{comm}})} \right) + \gamma \cdot \rho_{\text{road}}
-\end{equation}
-where $\alpha + \beta + \gamma = 1$.
-
-\subsection{Multimodal Reasoning \& Composite Valuation Engine}
-MLLM synthesizes OCR legal text, YOLOv8 bounding boxes, soil stability, flood GIS, and surrounding development data:
-\begin{equation}
-V_{\text{land}} = A \times B (1 + I_{\text{dev}})(1 - R_{\text{env}})
-\end{equation}
-Composite risk score $R_{\text{total}} = \eta_1 R_{\text{legal}} + \eta_2 R_{\text{encroach}} + \eta_3 R_{\text{env}} + \eta_4 R_{\text{soil}}$, where $\eta_1 + \eta_2 + \eta_3 + \eta_4 = 1$.
-
-\section{Result}
-
-\subsection{Dataset \& Case Study Validation}
-A benchmark dataset of 2,940 high-resolution satellite plot images was selected across Andhra Pradesh. Split into Training Set (2,540 images), Validation Set (100 images), and Test Set (300 images).
+To assess rubric reproducibility outside the authoring team, one independent non-author blindly labeled $n=250$ filename- and location-masked tiles drawn via balanced equal-allocation class-stratified sampling (50 tiles per Agreed class across all 6 corridors). Because this balanced sample does not reflect natural statewide prevalence or cadastral truth, it serves strictly as an independent-rater rubric agreement assessment: external-vs-Agreed agreement is $209/250=83.60\%$ ($\kappa=0.7950$, 95\% CI $[0.7344,0.8497]$; secondary non-water $\kappa_w=0.9307$)---higher than external-vs-Pass-1 ($185/249=74.30\%$, $\kappa=0.6770$, excluding 1 Pass-1 skip) or external-vs-Pass-2 ($199/250=79.60\%$, $\kappa=0.7454$)---with \texttt{PLOTTED\_LAYOUT} $\kappa=0.6793$. Because this single-rater audit samples Agreed strata equally using the post-Pass-2 rubric, it checks rubric transfer rather than independent contested-tile arbitration.
 
 \begin{table}[htbp]
-\caption{Dataset Partitioning (Case Study Validation Set)}
+\caption{Class Definitions, Top-Down Precedence \& Tile Counts ($N=1,132$)}
 \begin{center}
+\scriptsize
+\begin{tabular}{|l|l|c|}
+\hline
+\textbf{Class (Abbrev., Prio.)} & \textbf{Morphological Rule (Top-Down Precedence)} & \textbf{P1/P2/Ag} \\
+\hline
+\texttt{WATER\_WETLAND (WA, \#1)} & Surface water $\ge 25\%$ or tank/pond/river & 80/93/98 \\
+\texttt{DENSE\_URBAN (DE, \#2)} & Contiguous blocks/sheds ($\ge 40\%$ roofs) & 323/368/359 \\
+\texttt{SPARSE\_BUILT (SP, \#3)} & Scattered roofs ($\approx 5\%\text{--}40\%$; overrides grid) & 201/210/216 \\
+\texttt{PLOTTED\_LAYOUT (PL, \#4)} & Graded dirt/tar grids/pegs ($<5\%$ roofs) & 308/200/205 \\
+\texttt{OPEN\_AGR (OP, \#5)} & Cropland/fallow ($<5\%$, typ.\ $<1\%$, no grid) & 214/256/250 \\
+\texttt{SKIPPED (Excluded)} & Heavy cloud or artifact (of 1,132 total) & 6/5/4 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.98\columnwidth]{images/fig_v2_sample_tiles.png}}
+\caption{Representative Esri zoom-18 AP tiles across all five morphological classes (Agreed $n=1,128$).}
+\label{fig:tiles}
+\end{figure}
+
+\section{Methodology \& Experimental Setup}
+\subsection{Spatial-Block CV, 1.5 km Buffer Audit \& LORO Protocol}
+Tiles are partitioned into 120 spatial blocks of $0.018^\circ\times 0.018^\circ$ (approximately $2.0\,\text{km}$ north--south $\times 1.9\,\text{km}$ east--west at $\approx 16.5^\circ$N) using \texttt{StratifiedGroupKFold}(5)~\cite{pedregosa2011} (fold sizes 224--226 Pass-1; 222--229 Agreed). For fine-tuned neural backbones (Table~II), each outer test fold $k\in\{0..4\}$ ($\approx 226$ tiles) pairs with inner validation fold $(k+1)\bmod 5$ ($\approx 226$ tiles) for early stopping and three remaining training folds ($\approx 677$ tiles). For linear, frozen-probe, and HGBT models evaluated via nested or fixed-$C$ 5-fold CV and 1.5~km buffering, the inner validation fold merges into the candidate training set of 4 non-test folds ($\approx 902$ tiles). Because minimum cross-fold centroid spacing is 476.3~m ($476.3-364.8=111.5\,\text{m}\approx 112\,\text{m}$ edge-to-edge along aligned centroids), the deterministic 1.5~km exclusion-buffer CV removes every training tile within $<1.5\,\text{km}$ (Haversine) of any test tile in fold $k$ ($\approx 394.2/902$ dropped per fold), paired with 5-seed (42--46) size-matched random-drop controls, a 5.0~km ($0.045^\circ$, 44-block) CV, and FT interior ($\ge 1.0\,\text{km}$) vs.\ border ($<1.0\,\text{km}$) OOF splits.
+
+Unseen-city transfer is evaluated via 6-region LORO CV (3 seeds 42--44 for top fine-tuned architectures, holding out 15\% of training blocks for validation per held-out corridor). Because corridors differ sharply in class presence (Tirupati contains 0 \texttt{WATER\_WETLAND} tiles and Eluru\_Kolleru contains only 2 \texttt{PLOTTED\_LAYOUT} tiles), per-region LORO Macro-F1 computes scikit-learn \texttt{f1\_score(..., average='macro', zero\_division=0)} over classes present in $y_{\text{true}}\cup y_{\text{pred}}$ for that corridor (so Tirupati averages 4 classes when zero water false positives occur, or 5 with a water false positive, while missed rare corridor classes contribute 0.0).
+
+\subsection{Baselines, Feature Sets \& Neural Training}
+Handcrafted \texttt{ExG+Grad} (6) computes Excess Green $\text{ExG}=2G-R-B$~\cite{woebbecke1995exg} (mean, SD, $\text{frac}>0.05$), $3\times 3$ Sobel $|\text{grad}|$ (mean, $\text{frac}>0.15$), and gray SD; \texttt{Spectral+Edge} (18) adds RGB means, HSV hue/saturation, $(G-R)/(G+R+10^{-4})$, Laplacian $|L|$, $p_{90}(|\text{grad}|)$, and H/V edge anisotropy. Because ESA WorldCover 10~m 2021 v200~\cite{zanaga2022} has 11 global classes of which Snow/Ice (70) and Moss/Lichen (100) are identically zero across AP, we use the 9 tropical AP fractions. \texttt{WorldCover Zero-Param} applies fixed cutoffs; \texttt{WorldCover Linear} fits \texttt{LogisticRegression} on those 9 fractions; \texttt{WorldCover+CopDEM} adds 3 Copernicus GLO-30 DEM~\cite{copdem2024} stats (\texttt{elev\_m, relief\_m, elev\_sd\_m}) in balanced HGBT ($\text{max\_depth}\in\{2,3,4,6\}$, 120 trees, lr 0.06). Linear/frozen probes standardize features with nested inner-fold $C\in\{0.01,0.05,0.2,1,5,25\}$. Five ImageNet backbones downsample 640~px to $224\times 224$~px (no remote-sensing self-supervised models such as SatMAE~\cite{cong2022satmae} or Prithvi~\cite{jakubik2023prithvi} are evaluated) and train 15 epochs (batch 32) with AdamW ($\text{wd}=10^{-2}$)~\cite{loshchilov2019}, single-cycle PyTorch \texttt{CosineAnnealingLR} ($T_{\max}=15$, $\eta_{\min}=10^{-6}$, no warm restarts)~\cite{paszke2019,loshchilov2017sgdr}, weights $N/(5n_c)$, label smoothing 0.05, flips/$90^\circ$ rotations, and brightness/contrast jitter. \texttt{YOLOv8n-cls}~\cite{jocher2023} uses Ultralytics defaults (25 epochs, $\text{lr}_0=10^{-3}$, unweighted CE).
+
+Inspecting \texttt{train\_v2\_spatial\_cv.py} confirms historical LR selection ($\text{lr}\in\{10^{-4},3\times 10^{-4}\}$) trained on Folds $\{2,3,4\}$ and validated on Fold~1; thus Fold~0 (deployed EfficientNet-B0) remained unleaked, whereas Fold~1 leaked into outer Folds~1--4 (Fold~1 peaked at 81.37\%--87.35\% MF1). We updated \texttt{train\_v2\_spatial\_cv.py} to default to nested inner-fold LR tuning for future GPU runs while reporting historical T4 GPU results transparently alongside leak-free nested probes. Pairwise $\Delta$MF1 tests run 10,000 block-cluster resamples (120 blocks~\cite{kunsch1989}, $p_{\text{boot}}<0.0002$ floor) with Holm correction~\cite{holm1979}; MF1 uses unrounded class F1s before table rounding.
+
+\section{Results}
+\subsection{Five-Fold Spatial-Block CV \& Calibration}
+Table~II (spanning both columns) and Fig.~2 summarize unbuffered spatial-CV OOF metrics. Across neural/fusion entries, Agreed MF1 spans 75.1\%--82.0%. Fine-tuned Swin-Tiny ($\text{ECE}=0.048$, $\text{Brier}=0.265$) closely matches Frozen Swin-Tiny ($0.051$, $0.287$), whereas ConvNeXt-Tiny ($0.030$, $0.268$), ResNet-18 ($0.032$, $0.314$), and logistic late-fusion models across all four combinations (EffNet/ConvNeXt/Swin+WC+DEM and Dual Swin+ConvNeXt) yield lower ECEs of 0.017--0.028 and Brier scores of 0.245--0.266, with Dual achieving the lowest overall Brier ($0.2454$) and Swin-Tiny+WC+DEM the lowest ECE ($0.0168$).
+
+\begin{table*}[htbp]
+\caption{5-Fold Unbuffered Spatial-Block CV (Optimistic): Pass-1 ($n=1,126$) vs.\ Agreed ($n=1,128$)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|ccccc|ccccc|}
+\hline
+\textbf{Model / Paradigm (Full Name)} & \textbf{P1 Acc/F1} & \textbf{Ag Acc} & \textbf{Ag MF1} & \textbf{MCC} & \textbf{ECE} & \textbf{Brier} & \textbf{OP} & \textbf{PL} & \textbf{SP} & \textbf{DE} & \textbf{WA} \\
+\hline
+ExG+Grad (6 handcrafted RGB/edge feats) & 72.1/70.5 & 71.0 & 68.7 & .629 & .021 & .394 & 65 & 58 & 64 & 88 & 68 \\
+Spectral+Edge (18 handcrafted feats) & 76.6/76.2 & 75.8 & 73.9 & .688 & .028 & .336 & 72 & 61 & 70 & 91 & 75 \\
+ESA WorldCover 10m (9-feat Linear) & 72.6/72.7 & 72.3 & 71.1 & .642 & .044 & .377 & 70 & 45 & 61 & 90 & 89 \\
+WorldCover + CopDEM (12-feat HGBT) & 76.5/77.8 & 75.7 & 75.3 & .686 & .105 & .358 & 76 & 58 & 65 & 88 & 89 \\
+Frozen EfficientNet-B0 Linear Probe & 77.0/77.2 & 79.2 & 78.3 & .730 & .062 & .305 & 81 & 66 & 69 & 90 & 86 \\
+Frozen Swin-Tiny Linear Probe & 80.2/80.4 & 80.0 & 79.0 & .741 & .051 & .287 & 83 & 63 & 70 & 92 & 87 \\
+YOLOv8n-cls (FT, 25 epochs default) & 77.2/76.5 & 77.8 & 76.2 & .712 & .088 & .332 & 78 & 64 & 66 & 90 & 83 \\
+ResNet-18 (FT, 15 epochs AdamW) & 78.9/78.5 & 76.6 & 75.1 & .697 & .032 & .314 & 75 & 60 & 67 & 91 & 83 \\
+DenseNet-121 (FT, 15 epochs AdamW) & 79.0/78.9 & 79.6 & 79.1 & .737 & .038 & .285 & 80 & 65 & 70 & 91 & 90 \\
+ConvNeXt-Tiny (FT, 15 epochs AdamW) & 80.5/80.3 & 80.9 & 80.3 & .753 & .030 & .268 & 83 & 68 & 72 & 91 & 88 \\
+Swin-Tiny (FT, 15 epochs AdamW) & 81.6/81.1 & 81.5 & 80.5 & .760 & .048 & .265 & 83 & 69 & 73 & 92 & 86 \\
+EfficientNet-B0 (FT, 15 epochs AdamW) & 80.0/79.5 & 81.7 & 80.5 & .763 & .041 & .275 & 81 & 70 & 73 & 92 & 87 \\
+EfficientNet-B0 (FT) + WC + CopDEM & 81.5/80.9 & 82.1 & 81.4 & .768 & .026 & .266 & 81 & 68 & 75 & \textbf{93} & 90 \\
+ConvNeXt-Tiny (FT) + WC + CopDEM & 81.2/80.6 & 82.2 & 81.7 & .769 & .025 & .250 & \textbf{84} & 68 & 74 & 92 & \textbf{92} \\
+Dual-Backbone (Swin-Tiny + ConvNeXt-Tiny) & \textbf{82.8/82.3} & 82.3 & 81.6 & .771 & .028 & \textbf{.245} & \textbf{84} & \textbf{71} & 74 & 91 & 87 \\
+\textbf{Swin-Tiny (FT) + WC + CopDEM} & 80.5/79.8 & \textbf{82.7} & \textbf{82.0} & \textbf{.776} & \textbf{.017} & .255 & 83 & 69 & \textbf{76} & 92 & 90 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table*}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.98\columnwidth]{images/fig_v2_benchmark_bars.png}}
+\caption{(a) 5-Fold Spatial-CV Macro-F1 ($\pm 95\%$ CI) on Agreed vs.\ Pass-1 and (b) Per-class F1 complementarity.}
+\label{fig:bars}
+\end{figure}
+
+\subsection{Block-Clustered Hypothesis Tests \& Significance vs.\ Practical Gain}
+Table~III reports 10,000-resample 120-block bootstrap $\Delta$MF1 CIs~\cite{kunsch1989} across $k=9$ family contrasts using step-down Holm~\cite{holm1979}. Gains over ExG+Grad, WorldCover Linear, WC+CopDEM ($p_{\text{holm}}=0.0360$), and YOLOv8n-cls ($p_{\text{holm}}=0.0056$; Wilcoxon $p_{\text{holm}}=0.1035$~\cite{wilcoxon1945}) are significant, though 51.1\% of the WorldCover gap reflects \texttt{PLOTTED\_LAYOUT} (68.64\% vs.\ 44.68\%, $\Delta=+23.96$, contributing $+4.79$ percentage points of the $+9.38$-pt 5-class gain; the four static classes evaluated alone yield $+5.74$ percentage points, CI $[+2.16,+8.90]$, $p_{\text{boot}}=0.0027$, subject to post-2021 land-cover change between the 2021 baseline and later Esri imagery fetches), while modern backbones, frozen Swin-Tiny, and fusions (79.0\%--82.0\%) are not statistically separated ($p_{\text{holm}}\ge 0.5699$; with $\pm 3$-pt CIs, single-seed CV, and no seed variance, non-significance does not establish equivalence).
+
+\begin{table}[htbp]
+\caption{120-Block Same-Metric $\Delta$MF1 Bootstrap Family ($k=9$; 10,000 resamples of 120 spatial blocks with replacement, $\Delta\text{MF1}=\text{MF1}(A)-\text{MF1}(B)$ on concatenated tiles)}
+\begin{center}
+\scriptsize
 \begin{tabular}{|l|c|c|c|}
 \hline
-\textbf{Folder Division} & \textbf{Verified Plots} & \textbf{Encroached Plots} & \textbf{Total Images} \\
+\textbf{Comparison (Model A vs.\ Model B)} & \textbf{Pt $\Delta$MF1 [95\% CI]} & \textbf{$p_{\text{boot}}$} & \textbf{$p_{\text{holm}}$} \\
 \hline
-Train & 1,270 & 1,270 & 2,540 \\
-Validation & 50 & 50 & 100 \\
-Test & 150 & 150 & 300 \\
+Swin-Tiny (FT) vs.\ ExG+Grad (6-feat) & +11.85 [+8.31, +15.98] & $<0.0002$ & \textbf{$<0.0018$} \\
+Swin-Tiny (FT) vs.\ WorldCover (Linear) & +9.38 [+5.83, +12.58] & $<0.0002$ & \textbf{$<0.0018$} \\
+Swin-Tiny (FT) vs.\ WC+CopDEM (HGBT) & +5.21 [+1.72, +8.47] & 0.0060 & \textbf{0.0360} \\
+Swin-Tiny (FT) vs.\ YOLOv8n-cls (FT, 25ep) & +4.26 [+1.79, +6.83] & 0.0008 & \textbf{0.0056} \\
+Swin-Tiny (FT) vs.\ Frozen Swin-T Probe & +1.54 [−1.08, +4.06] & 0.2536 & 0.7607 \\
+EfficientNet-B0 (FT) vs.\ Swin-Tiny (FT) & +0.01 [−3.05, +3.07] & 0.9945 & 1.0000 \\
+Dual (Swin+ConvNeXt) vs.\ Swin-Tiny (FT) & +1.06 [−0.31, +2.38] & 0.1246 & 0.5699 \\
+Swin-T (FT)+WC+DEM vs.\ Swin-Tiny (FT) & +1.49 [−0.34, +3.57] & 0.1140 & 0.5699 \\
+ResNet-18 (FT) vs.\ WC+CopDEM (HGBT) & −0.20 [−4.09, +3.19] & 0.8905 & 1.0000 \\
 \hline
 \end{tabular}
-\label{tab:dataset}
 \end{center}
 \end{table}
 
-\subsection{Real Application Spatial AI Detection \& Verification}
-Fig.~\ref{fig:satellite} displays the real application dashboard UI displaying satellite map view overlay (Vijayawada region), Spatial AI summary, and U-Net boundary alignment precision (99.8\%).
+\subsection{2$\times$2 / 3-Way Label Isolation, Spatial Buffer & Interior Audits}
+Tables~IV and V separate $2\times 2$ Pass-1/Agreed cross-label evaluation ($n=1,125$) from the 3-way Pass-1/Pass-2/Agreed matrix ($n=1,124$ dual-valid, excluding 1 Pass-2 skip). Unlike Table~II's nested $C$ (Frozen Swin-T Pass-1 80.4\% on $n=1,126$), Tables~IV--V fix $C=1.0$ (76.97% Pass-1 Spatial-CV on $n=1,124$); similarly Frozen Swin-T LORO yields 71.63\% Agreed MF1 ($\Delta\text{Train}=+13.06$) on $n=1,125$ versus 71.45\% ($+13.13$) on $n=1,124$. In Table~V, Agreed-trained models beat $\text{Ag}\to\text{P2}$ and $\text{P2}\to\text{Ag}$ ($+3.64$ SCV / $+5.10$ LORO cleaning gains). Under 1.5~km buffering at matching fixed settings ($C=1.0$; HGBT $\text{max\_depth}=3$, Table~VI), frozen/WC+DEM models drop 4.4--6.8~pts vs.\ fixed 2~km CV (6.0--7.2~pts vs.\ Table~II nested-$C$ CV; 3.6--5.5 beyond random-drop controls), dropping WC+CopDEM (69.3\%) below WorldCover Linear (70.2\%) and narrowing Frozen Swin-T's lead to +2.6~pts (72.8\% vs.\ 70.2%). Table~VII reports FT Interior vs.\ Border OOF splits.
 
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=0.48\textwidth]{images/fig2_satellite_encroachment.jpg}}
-\caption{Real application Geospatial ML Analysis dashboard UI displaying satellite map overlay.}
-\label{fig:satellite}
-\end{figure}
+\begin{table*}[htbp]
+\caption{$2\times 2$ Cross-Label Isolation Matrix on Shared $\text{P1}\cap\text{Ag}$ Tiles ($\text{Train}\to\text{Test}$ MF1 \%, $n=1,125$; Zero-Param WC evaluates 54.38 Pass-1 vs.\ 61.68 Agreed on $n=1,125$, vs.\ 61.63 on $n=1,128$ in Table~VIII)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Model / Regime (Fixed $C=1.0$ Probes)} & \textbf{P1$\to$P1} & \textbf{P1$\to$Ag} & \textbf{Ag$\to$Ag} & \textbf{Ag$\to$Ag $-$ P1$\to$P1 [CI, $p_{\text{holm}}$]} & \textbf{$\Delta$Train ($\text{Ag}\to\text{Ag} - \text{P1}\to\text{Ag}$) [CI, $p_{\text{holm}}$]} \\
+\hline
+EfficientNet-B0 (FT, Spatial-CV) & 79.46 & 75.03 & 80.46 & +1.00 [−2.74, +5.03], 1.000 & \textbf{+5.43 [+2.45, +8.48], 0.0012} \\
+ConvNeXt-Tiny (FT, Spatial-CV) & 80.25 & 75.59 & 80.22 & −0.03 [−3.69, +4.02], 1.000 & +4.63 [+0.88, +8.41], 0.0568 \\
+Swin-Tiny (FT, Spatial-CV) & 81.12 & 75.90 & 80.44 & −0.68 [−4.35, +3.31], 1.000 & +4.54 [+0.85, +8.44], 0.0568 \\
+DenseNet-121 (FT, Spatial-CV) & 78.90 & 74.51 & 79.00 & +0.10 [−3.75, +4.39], 1.000 & \textbf{+4.49 [+1.07, +8.06], 0.0490} \\
+YOLOv8n-cls (FT, Spatial-CV) & 76.50 & 71.09 & 76.17 & −0.33 [−4.58, +4.00], 1.000 & +5.08 [+0.76, +9.45], 0.0568 \\
+ResNet-18 (FT, Spatial-CV) & 78.51 & 73.38 & 75.02 & −3.49 [−7.69, +0.97], 0.730 & +1.64 [−2.34, +5.48], 0.4116 \\
+LORO: WorldCover Linear ($C=1.0$) & 64.11 & 63.63 & 69.34 & +5.23 & +5.71 \\
+LORO: ExG+Grad Linear ($C=1.0$) & 56.76 & 56.73 & 59.67 & +2.91 & +2.94 \\
+LORO: Frozen Swin-Tiny ($C=1.0$) & 56.41 & 58.57 & \textbf{71.63} & +15.22 & \textbf{+13.06} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table*}
 
-\subsection{Performance Curves}
-Fig.~\ref{fig:curves} shows the training and validation performance curves reaching 95.8\% accuracy.
-
-\begin{figure}[htbp]
-\centerline{\includegraphics[width=0.48\textwidth]{images/fig3_performance_curves.jpg}}
-\caption{Training and Validation Performance Curves across 200 epochs.}
-\label{fig:curves}
-\end{figure}
-
-\subsection{Model Performance Comparison}
-Table~\ref{tab:models} shows the top-1 accuracy comparison between standard vision models and our proposed framework.
+\begin{table*}[htbp]
+\caption{3-Way Pass-1 / Pass-2 / Agreed Cleaning Check on Dual-Valid Tiles ($n=1,124$; MF1 \%)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Model / Regime (Fixed $C=1.0$ Probes)} & \textbf{P1$\to$Ag} & \textbf{P2$\to$P2} & \textbf{P2$\to$Ag} & \textbf{Ag$\to$P2} & \textbf{Ag$\to$Ag} & \textbf{Cleaning Gain ($\text{Ag}\to\text{Ag} - \text{P2}\to\text{Ag}$)} \\
+\hline
+EfficientNet-B0 (FT, SCV) & 75.00 & --- & --- & 77.58 & 80.52 & +2.94 vs.\ Ag$\to$P2 \\
+ConvNeXt-Tiny (FT, SCV) & 75.56 & --- & --- & 77.35 & 80.29 & +2.94 vs.\ Ag$\to$P2 \\
+Swin-Tiny (FT, SCV) & 75.87 & --- & --- & 77.02 & 80.41 & +3.39 vs.\ Ag$\to$P2 \\
+Frozen Swin-Tiny Probe (Spatial-CV, $C=1.0$) & 72.22 & 71.77 & 74.46 & 75.53 & \textbf{78.10} & \textbf{+3.64} (P1$\to$P1 = 76.97) \\
+Frozen Swin-Tiny Probe (LORO, $C=1.0$) & 58.32 & 62.28 & 66.35 & --- & \textbf{71.45} & \textbf{+5.10} ($\Delta\text{Train}$ vs.\ P1$\to$Ag = +13.13) \\
+ESA WorldCover 10m Linear (LORO, $C=1.0$) & 63.97 & 63.46 & 65.06 & --- & 69.30 & +4.24 ($\Delta\text{Train}$ vs.\ P1$\to$Ag = +5.33) \\
+\hline
+\end{tabular}
+\end{center}
+\end{table*}
 
 \begin{table}[htbp]
-\caption{Model Performance Comparison}
+\caption{Spatial-CV 1.5~km Buffer \& 5.0~km Block Sensitivity (Agreed $n=1,128$; MF1 \%)}
 \begin{center}
-\begin{tabular}{|c|l|c|c|c|c|}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|}
 \hline
-\textbf{\#} & \textbf{Model Architecture} & \textbf{Accuracy} & \textbf{Prec.} & \textbf{Rec.} & \textbf{F1} \\
+\textbf{Model ($C=1.0$ / HGBT $d=3$)} & \textbf{2km CV} & \textbf{5s Drop} & \textbf{1.5km Buf} & \textbf{5.0km Blk} \\
 \hline
-1 & AlexNet & 52.0\% & 0.53 & 0.51 & 0.52 \\
-2 & VGG-16 & 52.0\% & 0.54 & 0.52 & 0.53 \\
-3 & Vision Transformer & 72.0\% & 0.74 & 0.71 & 0.72 \\
-4 & DenseNet-169 & 81.0\% & 0.82 & 0.80 & 0.81 \\
-5 & ResNet-50 & 84.0\% & 0.85 & 0.83 & 0.84 \\
-6 & MobileNetV2 & 90.0\% & 0.91 & 0.89 & 0.90 \\
-7 & EfficientNet-B7 & 94.0\% & 0.94 & 0.93 & 0.94 \\
-\textbf{8} & \textbf{AI Insight Proposed Framework} & \textbf{95.8\%} & \textbf{0.96} & \textbf{0.95} & \textbf{0.95} \\
+ExG+Grad (6-feat Linear) & 66.9 & 66.4$\pm$0.8 & 62.2 & 64.9 \\
+ESA WorldCover 10m (Linear) & 71.5 & 71.0$\pm$0.5 & 70.2 & 71.8 \\
+WorldCover + CopDEM (HGBT) & 76.0 & 74.7$\pm$1.1 & 69.3 & 73.0 \\
+Frozen EfficientNet-B0 Probe & 76.8 & 75.9$\pm$1.1 & 71.2 & 75.2 \\
+Frozen ConvNeXt-Tiny Probe & 76.0 & 75.3$\pm$1.2 & 71.6 & 73.9 \\
+Frozen Swin-Tiny Probe & 78.3 & 76.7$\pm$1.1 & 72.8 & 75.0 \\
 \hline
 \end{tabular}
-\label{tab:models}
 \end{center}
 \end{table}
 
-\section{Conclusion \& Future Scope}
+\begin{table}[htbp]
+\caption{Fine-Tuned OOF Proximity Splits (Agreed MF1 \% [95\% CI]; descriptive and potentially confounded due to class-mix differences: Interior WA 12.5\%, OP 19.2\% vs.\ Border WA 7.5\%, OP 23.1\%)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Fine-Tuned Model} & \textbf{Interior ($\ge 1.0\,\text{km}, n=271$)} & \textbf{Border ($<1.0\,\text{km}, n=857$)} \\
+\hline
+EfficientNet-B0 (FT) & 76.17\% [70.75, 81.30] & 81.80\% [78.85, 84.39] \\
+Swin-Tiny (FT) & 76.80\% [70.99, 81.30] & 81.49\% [78.66, 84.06] \\
+Swin-Tiny (FT) + WC + DEM & 79.60\% [74.82, 84.05] & 82.59\% [79.85, 85.20] \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
 
-\subsection{Conclusion}
-In this study, we introduce AI Insight, an extensive multimodal artificial intelligence solution designed for Automated Land Verification, Soil Quality Analysis, Environmental Risk Assessment, and Property Valuation. Benchmark dataset evaluation yields an overall accuracy of 95.8\% (0.96 precision, 0.95 recall, 0.95 F1-score).
+\subsection{Unseen-City LORO Transfer, Water Shift \& External Audit}
+Tables~VIII--XI and Fig.~3 report unseen-city LORO transfer across our six targeted corridors (not a statewide prevalence sample). In Table~VIII, \texttt{Ag MF1} pools all 1,128 concatenated held-out predictions, whereas \texttt{Reg Mean$\pm$SD} averages the six regional scores over $\text{y\_true}\cup\text{y\_pred}$ per region; \texttt{Fix5 Mean} fixes all five classes (`zero\_division=0`) to equalize denominators where Tirupati has 0 water tiles (\texttt{Swin-T Frz+WC+DEM} shifts from 66.40\% to 63.84\% and \texttt{WorldCover Linear} shifts from 64.30\% to 62.48\%, while \texttt{ConvNeXt-T Frz+WC+DEM} at 65.83\%, \texttt{Frozen ConvNeXt-T} at 65.15\%, and \texttt{Frozen Swin-T} at 64.47\% are unchanged; Zero-Param WC scores 61.63\% on $n=1,128$ vs.\ 61.68\% on $n=1,125$ in Table~IV). Unlike Table~II's single-seed spatial CV, Table~VIII pairs 3-seed FT LORO runs with deterministic/single-run probes. Learned \texttt{PLOTTED\_LAYOUT} F1 spans 40.1\%--59.7\% (vs.\ 4.7\% zero-parameter rule). Table~IX details per-region \texttt{WATER\_WETLAND} \texttt{TP/FN/FP} confusion ($n=1,125$), and Table~XI reports consensus ($n=834$), Annotator-2 match ($n=1,124$), balanced external audit ($n=250$; \texttt{Dual} $= 0.50/0.50$ probability average of \texttt{Swin-Tiny} + \texttt{ConvNeXt-Tiny}; Agreed labels match the external rater on 209/250 = 83.60\% vs.\ Dual model predictions on 212/250 = 84.80\%, without establishing a human-performance ceiling), and CPU latency. Differences in sample size across Tables~IV--VI reflect excluding skipped tiles and requiring valid labels across compared sets, and Tables~IV--VI fix $C=1.0$ (unlike Table~II's nested $C$).
 
-\subsection{Future Scope}
-Future directions include direct state revenue database API ingestion (Meeseva, Webland, Dharani, AnyRoOR, Mahabhulekh) and DigiLocker integration, decentralized blockchain title certificates, Sentinel-1 SAR temporal monitoring, and 3D UAV LiDAR digital twins.
+\begin{table}[htbp]
+\caption{6-Region Unseen-City LORO CV: All Restored Models (Agreed $n=1,128$, \%)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Model (CV-tuned)} & \textbf{P1 MF1} & \textbf{Ag MF1} & \textbf{Ag Acc} & \textbf{Reg Mean$\pm$SD} & \textbf{Fix5} & \textbf{Ag PL} \\
+\hline
+\textbf{ConvNeXt-T (3s FT)} & 65.7$\pm$1.3 & \textbf{77.25$\pm$.53} & \textbf{78.2$\pm$.9} & \textbf{69.59$\pm$7.33} & --- & --- \\
+EffNet-B0 (3s FT) & \textbf{67.6$\pm$3.7} & 74.12$\pm$1.6 & 75.7$\pm$1.3 & 68.17$\pm$5.32 & --- & --- \\
+Swin-Tiny (3s FT) & 64.0$\pm$1.4 & 73.70$\pm$2.9 & 77.4$\pm$1.8 & 69.20$\pm$7.31 & --- & --- \\
+Cnx-T Frz+WC+DEM* & --- & 73.64 & 76.33 & 65.83$\pm$9.09 & \textbf{65.83} & 57.5 \\
+Frz ConvNeXt-Tiny* & 58.49 & 72.51 & 75.53 & 65.15$\pm$8.16 & 65.15 & 55.6 \\
+Frz Swin-Tiny* & 59.60 & 72.19 & 74.82 & 64.47$\pm$10.35 & 64.47 & 52.2 \\
+Swin-T Frz+WC+DEM* & --- & 70.54 & 73.94 & 66.40$\pm$12.53 & 63.84 & 50.9 \\
+WorldCover (Lin.)* & 63.18 & 69.80 & 71.72 & 64.30$\pm$8.18 & 62.48 & 40.1 \\
+Frz EffNet-B0 Probe* & --- & 68.11 & 71.81 & 60.58$\pm$11.83 & 60.58 & \textbf{59.7} \\
+Frz ResNet-18 Probe* & --- & 64.77 & 68.71 & 57.83$\pm$5.38 & 57.83 & 51.7 \\
+Zero-Param WC Rule* & 54.38 & 61.63 & 69.59\textsuperscript{\dag} & 58.54$\pm$4.17 & 56.61 & 4.7 \\
+ExG+Grad (Lin.)* & 55.42 & 58.39 & 61.35 & 49.46$\pm$16.70 & 47.25 & 53.4 \\
+Spectral+Edge (Lin.)* & 61.24 & 57.04 & 66.05 & 48.44$\pm$10.34 & 48.44 & 53.0 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
 
-\begin{thebibliography}{00}
-\bibitem{balamwar2024} S. V. Balamwar et al., ``Enhancing AI-Driven Land Boundary Mapping and City Encroachment Detection using Deep Learning and Geospatial Data,'' in \textit{Proc. IEEE ESCI}, 2024, pp. 1--6.
-\bibitem{cui2024} Y. Cui, Y. He, and F. Zhu, ``An Edge-guided Satellite Image Semantic Segmentation Method for Real Estate Appraisal,'' in \textit{Proc. IEEE AIoTC}, 2024, pp. 303--308.
-\bibitem{fetai2021} A. Fetai et al., ``UAV Land Boundary Detection Using Deep Learning,'' \textit{Remote Sens.}, vol. 13, no. 11, p. 2077, 2021.
-\bibitem{crommelinck2019} D. Crommelinck et al., ``Deep Learning for Cadastral Boundary Extraction from UAV Imagery,'' \textit{Remote Sens.}, vol. 11, no. 21, p. 2505, 2019.
-\bibitem{kirillov2023} A. Kirillov et al., ``Segment Anything Model (SAM),'' in \textit{Proc. IEEE/CVF ICCV}, 2023, pp. 4015--4026.
-\bibitem{hu2021} E. J. Hu et al., ``LoRA: Low-Rank Adaptation of Large Models,'' in \textit{Proc. ICLR}, 2022.
-\bibitem{dosovitskiy2021} A. Dosovitskiy et al., ``An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale,'' in \textit{Proc. ICLR}, 2021.
-\bibitem{shin2023} J. Shin et al., ``Land Parcel Boundary Detection via Dual Stream Deep Learning Models,'' \textit{Remote Sens.}, vol. 15, no. 6, p. 1443, 2023.
-\bibitem{rathore2024} A. Rathore et al., ``Topological Data Analysis with Deep Learning for Land Encroachment Detection,'' in \textit{Proc. Springer LNCS}, 2024, pp. 112--126.
-\bibitem{ahmed2022} I. A. Ahmed et al., ``Satellite Imagery-Based Early Encroachment Detection Using Machine Learning Techniques,'' \textit{Electronics}, vol. 11, no. 4, p. 530, 2022.
-\bibitem{litjens2017} G. Litjens et al., ``A survey on deep learning in medical image analysis and geospatial imaging,'' \textit{Med. Image Anal.}, vol. 42, pp. 60--88, 2017.
-\bibitem{dhinesh2025} R. Dhinesh and N. Ayyanathan, ``Enhance Real Estate Prediction System using Advanced Machine Learnings Models and Dynamic Location Data,'' in \textit{Proc. IEEE 8th ICOEI}, 2025, pp. 1126--1131.
-\bibitem{fan2023} C. Fan, M. Zhang, and H. Wang, ``House price prediction using LightGBM and XGBoost algorithms,'' \textit{IEEE Access}, vol. 11, pp. 51230--51242, 2023.
-\bibitem{zhang2024} Y. Zhang, R. Liu, and K. Chen, ``Comparative analysis of ensemble machine learning models for house price prediction,'' in \textit{Proc. IEEE IEEM}, 2024, pp. 50--55.
-\bibitem{li2023} Y. Li, L. Wang, and X. Zhao, ``Integrated hybrid machine learning framework for real estate valuation,'' \textit{IEEE TKDE}, vol. 35, no. 2, pp. 1667--1680, 2023.
-\bibitem{kucklick2023} J.-P. Kucklick and O. Müller, ``Tackling the accuracy-interpretability trade-off: Interpretable deep learning models for satellite image-based real estate appraisal,'' \textit{ACM TMIS}, vol. 14, no. 2, pp. 1--24, 2023.
-\bibitem{poursaeed2018} O. Poursaeed, T. Matera, and S. Belongie, ``Vision-based real estate price estimation,'' \textit{Mach. Vis. Appl.}, vol. 29, no. 4, pp. 667--676, 2018.
-\bibitem{khan2024} B. Khan, S. M. Bhatti, and A. Akram, ``Property boundary identification in aerial images via fine-tuned YOLO models,'' \textit{ISPRS J. Photogramm. Remote Sens.}, vol. 204, pp. 241--255, 2024.
-\bibitem{shoaib2023} M. Shoaib Farooq, A. Patel, and N. Verma, ``Detection of land boundary anomalies using machine learning,'' \textit{IEEE Access}, vol. 11, pp. 41200--41212, 2023.
-\bibitem{zitoune2024} I. Zitoune and M. K. Arabov, ``Comparative Analysis of Ensemble Machine Learning Models for House Price Prediction,'' in \textit{Proc. IEEE RusAutoCon}, 2024, pp. 415--420.
-\bibitem{alkahtani2023} H. Alkahtani et al., ``Deep Learning Algorithms to Identify Spatial Landmarks for Property Valuation,'' \textit{Appl. Sci.}, vol. 13, no. 5, p. 3120, 2023.
-\bibitem{gao2022} X. Gao, J. Chen, and Y. Liu, ``Impact of geospatial features and amenity distance on real estate forecasting,'' \textit{Land}, vol. 11, no. 4, p. 891, 2022.
-\bibitem{brimble2020} M. Brimble, T. Haithcoat, and G. J. Scott, ``Using machine learning and remote sensing to value property,'' \textit{arXiv:2011.08291}, 2020.
-\bibitem{campos2020} M. Campos-Taberner et al., ``Global land cover mapping using Sentinel-2 time series and deep learning,'' \textit{Sci. Rep.}, vol. 10, p. 17421, 2020.
-\bibitem{rouse1974} J. A. Rouse et al., ``Monitoring vegetation systems in the Great Plains with ERTS,'' \textit{NASA SP-351}, vol. 1, pp. 309--317, 1974.
-\bibitem{manikantan2023} K. Manikantan and S. Jaganathan, ``A model for diagnosing boundary encroachment using spatial and statistical measures on remote sensing datasets,'' \textit{Remote Sens.}, vol. 15, no. 6, p. 1143, 2023.
-\bibitem{rajaprakash2025} S. Rajaprakash et al., ``Using convolutional network in graphical model detection of property boundaries with fuzzy inference systems,'' \textit{PLOS ONE}, vol. 20, no. 2, e0321697, 2025.
-\bibitem{lakhan2023} M. Lakhan, S. Kumar, and R. Sharma, ``Automated land verification framework for municipalities based on federated learning integrated CNN-LSTM,'' \textit{Comput. Environ. Urban Syst.}, vol. 102, p. 101965, 2023.
+\begin{table}[htbp]
+\caption{Regional Counts \& Frozen \texttt{Swin-T} ($C=1.0$) Water Confusion ($n=1,125$)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Corridor (Total)} & \textbf{WATER} & \textbf{PLOT} & \textbf{P1 TP/FN/FP} & \textbf{Ag TP/FN/FP} \\
+\hline
+Eluru\_Kolleru (109) & \textbf{46/41/46} & 2/2/2 & 3/43/1 & \textbf{35/11/3} \\
+Visakhapatnam (243) & \textbf{10/21/20} & 48/42/39 & 3/7/6 & \textbf{11/9/1} \\
+Rajahmundry\_Kak (164) & 23/27/26 & 20/8/13 & 3/20/0 & \textbf{18/7/1} \\
+Vja\_Amr\_Gnt (380) & 0/2/2 & 166/120/121 & 0/0/9 & 0/2/7 \\
+Kurnool (100) & 1/2/4 & 16/11/9 & 0/1/4 & 3/1/0 \\
+Tirupati (136) & 0/0/0 & 56/17/21 & 0/0/0 & 0/0/1 \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Frozen \texttt{Swin-Tiny} LORO Per-Class F1 (\%): Pass-1 vs.\ Agreed (unrounded Agreed $C=1.0$ F1s 76.84, 48.65, 65.77, 91.19, 75.71 average to 71.63\%, matching Table~IV; displayed 1-decimal cells sum/5 to 71.62\%)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|ccccc|}
+\hline
+\textbf{Frozen Swin-T Protocol} & \textbf{OP} & \textbf{PL} & \textbf{SP} & \textbf{DE} & \textbf{WA} \\
+\hline
+Pass-1 Labels (fixed $C=1.0$, $n=1,125$) & 66.0 & 61.9 & 54.2 & 83.5 & 16.5 \\
+Pass-1 Labels (CV-tuned $C$, $n=1,126$) & 66.4 & 64.6 & 59.9 & 85.7 & 21.4 \\
+Agreed Labels (fixed $C=1.0$, $n=1,125$) & 76.8 & 48.6 & 65.8 & 91.2 & \textbf{75.7} \\
+Agreed Labels (CV-tuned $C$, $n=1,128$) & 77.6 & 52.2 & 64.0 & 90.7 & \textbf{76.6} \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Unanimous Consensus ($n=834$), Pass-2 Match (\texttt{A2}, $n=1,124$), Balanced 50/Class External Audit (\texttt{Ext}, $n=250$, non-statewide: Agreed labels match external rater 209/250 = 83.60\%, Dual model 212/250 = 84.80%) \& CPU ms (\texttt{Dual} $=0.50/0.50$ \texttt{Swin-T+ConvNeXt-T}; \dag pre-extracted 10~m COG fractions, CNN latency N/A)}
+\begin{center}
+\scriptsize
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Cons Ac/F1} & \textbf{A2} & \textbf{Ext Ac/F1} & \textbf{MCC/PL} & \textbf{CPU ms} \\
+\hline
+ExG+Grad (6) & 77.34/74.63 & 66.1 & 70.4/70.4 & .630/60.9 & $<2$ \\
+WorldCover Lin. & 79.26/77.87 & 69.0 & 72.0/71.8 & .653/54.7 & N/A\textsuperscript{\dag} \\
+Frozen Swin-T & 86.09/85.23 & 72.3 & 81.2/81.1 & .768/73.5 & 297.3* \\
+\textbf{EffNet-B0 (FT)} & 86.81/85.45 & 72.9 & 80.0/79.7 & .752/75.2 & \textbf{71.4$\pm$7.8} \\
+ConvNeXt-T (FT) & 86.21/85.22 & 71.9 & 81.6/81.6 & .771/76.5 & 152.2$\pm$10 \\
+Swin-Tiny (FT) & 87.89/86.74 & \textbf{73.5} & 83.2/83.1 & .794/82.1 & 297.3$\pm$21 \\
+Swin+WC+DEM & --- & --- & 82.4/82.2 & .783/76.2 & --- \\
+\textbf{Dual (Sw+Cnx)} & \textbf{88.61/87.67} & 73.2 & \textbf{84.8/84.7} & \textbf{.812/82.6} & $\approx 449.5$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.98\columnwidth]{images/fig_v2_confusion_loro.png}}
+\caption{(a) Swin-T+WC+DEM row-normalized (true-class recall) Agreed OOF confusion matrix ($n=1,128$) and (b) 6-region Agreed LORO Macro-F1 (3-seed mean $\pm$ SD).}
+\label{fig:cmloro}
+\end{figure}
+
+\section{Discussion, Prototype Integration \& Limitations}
+\subsection{Practical Interpretation of Benchmark Findings}
+Three practical conclusions emerge from Sections~III--V. First, statistically significant gains over 2021 WorldCover (+9.38 percentage points) depend heavily on newly graded \texttt{PLOTTED\_LAYOUT} subdivisions (+4.79 percentage points, 51.1\% of the 5-class gain; +5.74 percentage points on four static classes alone), and modern backbones plateau near 79\%--82\% unbuffered MF1; moreover, under 1.5~km buffering \texttt{WorldCover+CopDEM} (69.3\%) drops 0.9~percentage points below \texttt{WorldCover Linear} (70.2\%) and \texttt{Frozen Swin-Tiny} (72.8\%) leads \texttt{WorldCover Linear} by only +2.6~percentage points. Second, separating Pass-1, Pass-2, and Agreed evaluations shows that explicit boundary rules and 295-tile conflict resolution matter at least as much as architecture choice. Third, unseen-city \texttt{PLOTTED\_LAYOUT} F1 stays modest for learned models (40.1\%--59.7\%, vs.\ 4.7\% zero-parameter rule), indicating that regional dirt-road textures require multi-city training diversity and higher-resolution representations.
+
+\subsection{Engineering Integration Note (Unvalidated Screening Prototype)}
+As a non-evaluated engineering deployment, we serve Fold-0 validation-selected Agreed \texttt{EfficientNet-B0} (\texttt{python\_ml/landuse\_v2\_agreed\_5cls.pth}; Table~II pooled OOF $\text{ECE}=0.0413$, $\text{Brier}=0.2750$) inside our AI Insight web prototype. \texttt{EfficientNet-B0} achieves approximately $4.2\times$ faster CPU inference than \texttt{Swin-Tiny} under the tested configuration ($71.4\pm 7.8\,\text{ms}$ vs.\ $297.3\pm 20.6\,\text{ms}$ on Intel Core 5 120U, \texttt{torch\_threads}=10, $224\times 224$). Tile ingestion requests satellite imagery (\texttt{maptype=satellite} with Esri fallback, refusing rendered OSM road-map tiles in \texttt{main.py}). The rule-based screening score excludes CNN outputs cleanly, displaying class probabilities solely as contextual risk flags; downstream deed matching and hydrologic overlays remain unvalidated against ground-truth field outcomes.
+
+\subsection{Methodological Limitations}
+(1) \textit{Unbuffered Fine-Tuned Headline CV \& Fold-1 LR Selection:} Headline fine-tuned spatial-CV scores (75.1\%--82.0\%) are historical unbuffered results affected by Fold~1--4 hyperparameter-tuning leakage (Fold~0 deployed weights remained unleaked) and must not be read as leakage-free performance; unbuffered CV, 1.5~km buffered CV (frozen/WC+DEM dropping 4.4--6.8~pts vs.\ fixed 2~km CV; 3.6--5.5~pts beyond random-drop controls), 5.0~km blocks, and unseen-region LORO remain distinct evaluation regimes. (2) \textit{Label Independence \& Single-Rater External Audit:} Finalized Table~I thresholds followed Pass-2 (91.61\% Agreed--Pass-2 match) with no external cadastral survey, authors acted as adjudicators, and focal \texttt{PLOTTED\_LAYOUT} has $\kappa=0.5185$; in the balanced 250-tile audit, Agreed labels match the external rater on 209/250 = 83.60\% while Dual model predictions match on 212/250 = 84.80%, and agreement with one external rater does not establish statewide accuracy or a strict human-performance ceiling. (3) \textit{Temporal Baseline Mismatch \& Resolution:} 2021 WorldCover provides a fixed historical baseline while Esri World Imagery tiles (fetched through December 2026 where logged) have unrecorded, tile-varying acquisition dates at 10~m vs.\ sub-meter resolution without \texttt{PLOTTED\_LAYOUT}, Dynamic World~\cite{brown2022} / Open Buildings~\cite{sirko2021} remain unbenchmarked, and 224~px resizing omits remote-sensing SSL backbones~\cite{cong2022satmae,jakubik2023prithvi}. (4) \textit{Single-seed Spatial CV vs.\ 3-Seed LORO \& Sample Scope:} Table~II spatial CV uses single-seed runs (so block bootstrap omits training-seed variance), whereas Table~VIII pairs 3-seed FT LORO means with deterministic/single-run probes across small regional sample sizes.
+
+\section{Ethics Statement \& Data Availability}
+All satellite tiles depict public overhead morphology without personally identifiable ground-level imagery or private cadastral owner records. Satellite pixels remain governed by Esri World Imagery terms of use, which restrict redistribution and evolve across imagery refreshes; accordingly, we release classification code, spatial block definitions, anonymized coordinates, fetch dates, zoom-18 tile $(x,y)$ coordinates, Agreed/external label manifests, frozen embedding caches, OOF/LORO predictions, and trained checkpoints at \url{https://github.com/chmounikaxyz-ui/land-verification/tree/main/reviewer_audit_bundle} without redistributing raw proprietary imagery tiles, and recommend logging Esri Wayback release tags and pixel checksums in future collections.
+
+\section{Conclusion}
+Curating 1,132 5-class AP tiles across six corridors with dual annotation ($\kappa=0.6672$; 837 unanimous consensus of 834 dual-valid + 3 mutual skips), joint reconciliation of all 295 conflicts (290 disagreements + 5 single skips) into 1,128 Agreed labels, a balanced external audit ($n=250$, $\kappa=0.7950$), and separate 120-block/LORO audits yields a reproducible regional benchmark. Under historical unbuffered single-seed CV (subject to proximity optimism and Fold~1--4 hyperparameter-tuning leakage, not leakage-free), \texttt{Swin-Tiny} outperforms handcrafted \texttt{ExG+Grad} (+11.85~pts), 2021 WorldCover (+9.38~pts, 51.1\% from unrepresented \texttt{PLOTTED\_LAYOUT}), \texttt{WC+CopDEM} (+5.21~pts), and default \texttt{YOLOv8n-cls} (+4.26~pts), while modern neural/fusion models (79.0\%--82.0\%) are not statistically separated. Kept distinct from unbuffered CV, 1.5~km buffering shrinks Frozen \texttt{Swin-Tiny}'s lead over WorldCover Linear to +2.6~percentage points and drops \texttt{WC+CopDEM} (69.3\%) 0.9~percentage points below WorldCover Linear (70.2\%); under 3-seed/probe LORO, unseen-city transfer stays modest (\texttt{ConvNeXt-Tiny} 69.6\% vs.\ WorldCover 64.3\% region mean; learned plotted-layout F1 40.1\%--59.7\% vs.\ 4.7\% zero-parameter rule), and \texttt{EfficientNet-B0} executes in 71.4~ms on CPU under tested settings.
+
+\section*{Acknowledgment}
+The authors thank the non-author external auditor who blindly labeled the 250 masked verification tiles, and NRI Institute of Technology for institutional computing support.
+
+\begin{thebibliography}{99}
+\bibitem{helber2019} P. Helber, B. Bischke, A. Dengel, and D. Borth, ``EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification,'' \textit{IEEE J. Sel. Top. Appl. Earth Obs. Remote Sens.}, vol. 12, no. 7, pp. 2217--2226, Jul. 2019, doi: 10.1109/JSTARS.2019.2918242.
+\bibitem{sumbul2019} G. Sumbul, M. Charfuelan, B. Demir, and V. Markl, ``BigEarthNet: A large-scale benchmark archive for remote sensing image understanding,'' in \textit{Proc. IEEE IGARSS}, Jul. 2019, pp. 5901--5904, doi: 10.1109/IGARSS.2019.8900532.
+\bibitem{zanaga2022} D. Zanaga et al., \textit{ESA WorldCover 10 m 2021 v200}, Zenodo, Oct. 2022, doi: 10.5281/zenodo.7254221.
+\bibitem{deininger2012} K. Deininger and A. Goyal, ``Going digital: Credit effects of land registry computerization in India,'' \textit{J. Dev. Econ.}, vol. 99, no. 2, pp. 236--243, Nov. 2012, doi: 10.1016/j.jdeveco.2012.02.007.
+\bibitem{copdem2024} European Space Agency, \textit{Copernicus Global Digital Elevation Model (GLO-30)}, OpenTopography, 2024, doi: 10.5069/G9028PQB.
+\bibitem{xia2017aid} G.-S. Xia et al., ``AID: A benchmark data set for performance evaluation of aerial scene classification,'' \textit{IEEE Trans. Geosci. Remote Sens.}, vol. 55, no. 7, pp. 3965--3981, Jul. 2017, doi: 10.1109/TGRS.2017.2685945.
+\bibitem{cheng2017nwpu} G. Cheng, J. Han, and X. Lu, ``Remote sensing image scene classification: Benchmark and state of the art,'' \textit{Proc. IEEE}, vol. 105, no. 10, pp. 1865--1883, Oct. 2017, doi: 10.1109/JPROC.2017.2675998.
+\bibitem{christie2018fmow} G. Christie, N. Fendley, J. Wilson, and R. Mukherjee, ``Functional map of the world,'' in \textit{Proc. IEEE/CVF CVPR}, Jun. 2018, pp. 6172--6180, doi: 10.1109/CVPR.2018.00646.
+\bibitem{fetai2021} B. Fetai, M. Ra\v{c}i\v{c}, and A. Lisec, ``Deep learning for detection of visible land boundaries from UAV imagery,'' \textit{Remote Sens.}, vol. 13, no. 11, Art. no. 2077, May 2021, doi: 10.3390/rs13112077.
+\bibitem{crommelinck2019} S. Crommelinck, M. Koeva, M. Y. Yang, and G. Vosselman, ``Application of deep learning for delineation of visible cadastral boundaries from remote sensing imagery,'' \textit{Remote Sens.}, vol. 11, no. 21, Art. no. 2505, Oct. 2019, doi: 10.3390/rs11212505.
+\bibitem{metaferia2023} M. T. Metaferia, R. M. Bennett, B. K. Alemie, and M. Koeva, ``Furthering automatic feature extraction for fit-for-purpose cadastral updating,'' \textit{Remote Sens.}, vol. 15, no. 17, Art. no. 4155, Aug. 2023, doi: 10.3390/rs15174155.
+\bibitem{hong2021} R. Hong et al., ``Development of a parcel-level land boundary extraction algorithm for aerial imagery of regularly arranged agricultural areas,'' \textit{Remote Sens.}, vol. 13, no. 6, Art. no. 1167, Mar. 2021, doi: 10.3390/rs13061167.
+\bibitem{song2024} Z. Song et al., ``Building footprint extraction from aerial images using an edge-aware YOLO-v8 network,'' \textit{Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci.}, vol. XLVIII-1-2024, pp. 605--611, May 2024, doi: 10.5194/isprs-archives-XLVIII-1-2024-605-2024.
+\bibitem{sirko2021} W. Sirko et al., ``Continental-scale building detection from high resolution satellite imagery,'' \textit{arXiv:2107.12283}, Jul. 2021, doi: 10.48550/arXiv.2107.12283.
+\bibitem{nrsc2019} National Remote Sensing Centre (NRSC/ISRO), \textit{Natural Resource Census --- Land Use / Land Cover Analysis --- Third Cycle: Technical Document on Land Use / Land Cover Database for Dissemination through Bhuvan}, Tech.\ Rep.\ NRSC-RSA-LRUMG-JUN-2019-TR-1320-V1.0, Hyderabad, Jun. 2019.
+\bibitem{brown2022} C. F. Brown et al., ``Dynamic World, Near real-time global 10 m land use land cover mapping,'' \textit{Sci.\ Data}, vol. 9, Art.\ no. 251, Jun. 2022, doi: 10.1038/s41597-022-01307-4.
+\bibitem{roberts2017} D. R. Roberts et al., ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \textit{Ecography}, vol. 40, no. 8, pp. 913--929, Aug. 2017, doi: 10.1111/ecog.02881.
+\bibitem{cong2022satmae} Y. Cong et al., ``SatMAE: Pre-training transformers for temporal and multi-spectral satellite imagery,'' in \textit{Adv.\ Neural Inf.\ Process.\ Syst.}, vol. 35, Dec. 2022.
+\bibitem{jakubik2023prithvi} J. Jakubik et al., ``Foundation models for generalist geospatial artificial intelligence,'' \textit{arXiv:2310.18660}, Oct. 2023, doi: 10.48550/arXiv.2310.18660.
+\bibitem{woebbecke1995exg} D. M. Woebbecke, G. E. Meyer, K. Von Bargen, and D. A. Mortensen, ``Color indices for weed identification under various soil, residue, and lighting conditions,'' \textit{Trans.\ ASAE}, vol. 38, no. 1, pp. 259--269, Jan. 1995, doi: 10.13031/2013.27838.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \textit{Proc. IEEE CVPR}, Jun. 2016, pp. 770--778, doi: 10.1109/CVPR.2016.90.
+\bibitem{huang2017} G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, ``Densely connected convolutional networks,'' in \textit{Proc. IEEE CVPR}, Jul. 2017, pp. 4700--4708, doi: 10.1109/CVPR.2017.243.
+\bibitem{tan2019} M. Tan and Q. V. Le, ``EfficientNet: Rethinking model scaling for convolutional neural networks,'' in \textit{Proc. ICML} (PMLR, vol. 97), Jun. 2019, pp. 6105--6114.
+\bibitem{redmon2016} J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, ``You Only Look Once: Unified, real-time object detection,'' in \textit{Proc. IEEE CVPR}, Jun. 2016, pp. 779--788, doi: 10.1109/CVPR.2016.91.
+\bibitem{jocher2023} G. Jocher, A. Chaurasia, and J. Qiu, \textit{Ultralytics YOLOv8}, v8.0.0, Software, Jan. 2023. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+\bibitem{liu2021swin} Z. Liu et al., ``Swin Transformer: Hierarchical Vision Transformer using Shifted Windows,'' in \textit{Proc. IEEE/CVF ICCV}, Oct. 2021, pp. 9992--10002, doi: 10.1109/ICCV48922.2021.00986.
+\bibitem{liu2022convnext} Z. Liu et al., ``A ConvNet for the 2020s,'' in \textit{Proc. IEEE/CVF CVPR}, Jun. 2022, pp. 11966--11976, doi: 10.1109/CVPR52688.2022.01167.
+\bibitem{loshchilov2019} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \textit{Proc. ICLR}, May 2019, doi: 10.48550/arXiv.1711.05101.
+\bibitem{paszke2019} A. Paszke et al., ``PyTorch: An imperative style, high-performance deep learning library,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol. 32, Dec. 2019, pp. 8024--8035, doi: 10.48550/arXiv.1912.01703, and PyTorch \textit{CosineAnnealingLR} Documentation (\texttt{torch.optim.lr\_scheduler}).
+\bibitem{loshchilov2017sgdr} I. Loshchilov and F. Hutter, ``SGDR: Stochastic gradient descent with warm restarts,'' in \textit{Proc. ICLR}, Apr. 2017, doi: 10.48550/arXiv.1608.03983.
+\bibitem{cohen1960} J. Cohen, ``A coefficient of agreement for nominal scales,'' \textit{Educ. Psychol. Meas.}, vol. 20, no. 1, pp. 37--46, Apr. 1960, doi: 10.1177/001316446002000104.
+\bibitem{cohen1968} J. Cohen, ``Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit,'' \textit{Psychol. Bull.}, vol. 70, no. 4, pp. 213--220, Oct. 1968, doi: 10.1037/h0026256.
+\bibitem{matthews1975} B. W. Matthews, ``Comparison of the predicted and observed secondary structure of T4 phage lysozyme,'' \textit{Biochim. Biophys. Acta (BBA) - Protein Struct.}, vol. 405, no. 2, pp. 442--451, Oct. 1975, doi: 10.1016/0005-2795(75)90109-9.
+\bibitem{pedregosa2011} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, Oct. 2011.
+\bibitem{guo2017} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, ``On calibration of modern neural networks,'' in \textit{Proc. ICML} (PMLR, vol. 70), Aug. 2017, pp. 1321--1330, doi: 10.48550/arXiv.1706.04599.
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \textit{Scand. J. Stat.}, vol. 6, no. 2, pp. 65--70, 1979, doi: 10.2307/4615733.
+\bibitem{wilcoxon1945} F. Wilcoxon, ``Individual comparisons by ranking methods,'' \textit{Biometrics Bull.}, vol. 1, no. 6, pp. 80--83, Dec. 1945, doi: 10.2307/3001968.
+\bibitem{kunsch1989} H. R. K\"{u}nsch, ``The jackknife and the bootstrap for general stationary observations,'' \textit{Ann. Stat.}, vol. 17, no. 3, pp. 1217--1261, Sep. 1989, doi: 10.1214/aos/1176347265.
+\bibitem{mcnemar1947} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \textit{Psychometrika}, vol. 12, no. 2, pp. 153--157, Jun. 1947, doi: 10.1007/BF02295996.
 \end{thebibliography}
 
 \end{document}

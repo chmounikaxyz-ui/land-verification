@@ -1,6 +1,6 @@
 # Reviewer Reproducibility & Audit Bundle
 
-All files in this bundle match the verified numbers reported in `RESEARCH_PAPER.md` / `RESEARCH_PAPER.pdf`.
+This bundle provides the label/split manifests, pre-extracted feature tables, frozen ImageNet embedding cache (`v2_agreed_frozen_emb_cache.npz`), spatial-CV/buffer/LORO prediction archives, and evaluation scripts referenced in the manuscript (note: 3-seed fine-tuned LORO per-tile prediction vectors were not archived during Colab execution, so Table VIII reports stored summaries for those three rows).
 
 ## Contents
 - `01_labels_and_splits/`
@@ -26,4 +26,4 @@ All files in this bundle match the verified numbers reported in `RESEARCH_PAPER.
   - Training (`train_v2_spatial_cv.py`), split/geo-layer builder (`build_spatial_cv_and_geolayers.py`), block-bootstrap + Holm + buffer audit (`eval_reviewer_checks.py`), baseline/LORO evaluation (`eval_v2_baselines.py`), multimodal fusion + ECE/Brier + CPU latency benchmark (`eval_v2_fusion_and_stats.py`), kappa & external audit scripts, and reference JSON logs.
 
 ## Location
-- Repository path: `reviewer_audit_bundle/` (target GitHub path once pushed: `https://github.com/chmounikaxyz-ui/land-verification/tree/main/reviewer_audit_bundle`).
+- Live GitHub path (`main` branch): `https://github.com/chmounikaxyz-ui/land-verification/tree/main/reviewer_audit_bundle`
