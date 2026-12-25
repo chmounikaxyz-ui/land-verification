@@ -296,7 +296,7 @@ export default function GeospatialValidation({ plotDetails, onNext, onPrev, isFi
               <div className="flex items-start gap-3 group">
                 <Layers className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0 transition-transform group-hover:scale-110" />
                 <div>
-                  <p className="text-xs font-bold text-gray-950">U-Net Boundary Alignment</p>
+                  <p className="text-xs font-bold text-gray-950">Estimated Boundary</p>
                   <p className="text-[11px] text-gray-500">Physical land parcel matches survey layout within <span className="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded shadow-sm font-bold">{accuracyPercentage}%</span> precision.</p>
                 </div>
               </div>

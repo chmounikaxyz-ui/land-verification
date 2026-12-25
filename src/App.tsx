@@ -216,7 +216,7 @@ export default function App() {
           plotDetails.buildingAgeYears
         );
 
-        const docMatch = uploadedDocuments.length > 0 ? 'VERIFIED' : 'PENDING';
+        const docMatch = 'PENDING';
 
         const riskAssessment = calculateMultiFactorRiskScore(
           boundaryResult,
@@ -241,8 +241,7 @@ export default function App() {
           contourPoints: 12,
           encroachments: boundaryResult.encroachments,
           soilType: 'High-Density Clay Loam (192 kN/m²)',
-          floodRisk: 'LOW',
-          scrapedOwnerName: 'State Land Register Verified'
+          floodRisk: 'LOW'
         };
       }
       const newReportId = `#RPT-${Math.floor(100000 + Math.random() * 900000)}`;

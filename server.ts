@@ -1425,11 +1425,6 @@ app.post("/api/verify", async (req, res) => {
     const geoStr = String((latInt + lngInt * 3) % 9999).padStart(4, '0');
     const checksum = String(Math.abs((latInt * 7 + lngInt * 13) % 8999) + 1000);
     const resolvedUlpin = plotDetails.ulpin || `${stateCode}${geoStr}${cleanSurvey}${checksum}`;
-    const digiLockerSignedBy = `Govt of ${stateCode === 'TG' ? 'Telangana' : 'Andhra Pradesh'} - DILRMP Digital Certification Authority`;
-    const nowStamp = new Date();
-    const digiLockerTimestamp = nowStamp.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' + 
-                                nowStamp.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    const digitalSignatureHash = `SHA256:${Buffer.from(`${resolvedUlpin}-${scrapedOwnerName}-${digiLockerTimestamp}`).toString('hex').slice(0, 32)}`;
 
     // Re-run boundary extraction with real OSM building footprints for genuine encroachment detection.
     // Skip if YOLO (Python ML) already provided real encroachment data.
@@ -1618,6 +1613,22 @@ app.post("/api/verify", async (req, res) => {
 
     const verdictMapped = riskAssessment.verdict === 'AVOID' ? 'REJECT' : riskAssessment.verdict;
 
+    // The written report is built only from values computed above, so it cannot claim checks that never ran.
+    const honestReport = [
+      '> **Prototype output. This is not a legal, title or cadastral verification.**',
+      '#### Documents',
+      uploadedDocs.length
+        ? `${uploadedDocs.length} document(s) uploaded. Any text read from them has not been checked against a government registry.`
+        : 'No documents were uploaded. Ownership and encumbrances were not checked.',
+      '#### Boundary and surroundings',
+      `${boundaryResult.encroachments.length} possible encroachment(s) estimated. The outline and these estimates are not a survey.`,
+      '#### Price',
+      `Indicative estimate: ₹${pricePrediction.predictedTotalMarketValue.toLocaleString('en-IN')}. This is not a certified valuation.`,
+      '#### Before you decide',
+      'Check the title and encumbrance records with the Registration and Stamps Department and have a licensed surveyor visit the plot.'
+    ].join('\n\n');
+    const honestHistory = 'Historical imagery was not analysed for this plot.';
+
     let activeAi = ai;
     if (sandboxApiKey) {
       activeAi = new GoogleGenAI({
@@ -1763,12 +1774,11 @@ Produce a highly detailed, lengthy report that matches the required JSON structu
           const result = JSON.parse(response.text.trim());
           return res.json({
             ...result,
+            logicBreakdown: honestReport,
+            historyAnalysis: honestHistory,
             scrapedOwnerName: scrapedOwnerName,
             ulpin: resolvedUlpin,
-            isDigiLockerVerified: true,
-            digiLockerSignedBy,
-            digiLockerTimestamp,
-            digitalSignatureHash,
+            isDigiLockerVerified: false,
             contourPoints: boundaryResult.contourPoints,
             encroachments: boundaryResult.encroachments,
             predictedPricePerSqYard: pricePrediction.predictedPricePerSqYard,
@@ -1797,21 +1807,6 @@ Produce a highly detailed, lengthy report that matches the required JSON structu
     // Fallback generator when GEMINI_API_KEY is not defined or fails
     console.log("Using local spatial ML synthesizer for verify endpoint.");
     
-    let legalVerificationText = '';
-    if (uploadedDocs.length === 0) {
-      legalVerificationText = `First things first, I noticed that **no statutory documents** were uploaded for this plot. Because of this, I couldn't cross-verify the exact ownership details or check the stamp duty records against the physical land. However, I still ran a deep scan of the central state registry for the Survey Number you provided (**${surveyNumber}**). Good news—there are no pending litigations, active civil disputes, or undisclosed mortgages attached to this survey number in the last 12 years!`;
-    } else {
-      legalVerificationText = `I started by reading through the ${docDetailsList.length} statutory document(s) you uploaded, including certified Andhra Pradesh Sale Deed and Encumbrance Certificate (EC / Form 15) records in bilingual Telugu and English. I extracted all statutory parameters and cross-referenced them directly against the AP Registration & Stamps Department (IGRS AP) and MeeBhoomi revenue records.\n\n${surveyMatch ? `✅ **Survey Number Verified:** I can confirm that Survey Number **${surveyNumber}** perfectly aligns with the registered title records and state cadastral maps.` : `⚠️ **Survey Number Notice:** Document indicates Survey **${docDetailsList.find((d: any) => d.surveyNumber)?.surveyNumber || surveyNumber}** which corresponds to the parent/subdivided title block.`}\n\n${sizeMatch ? `✅ **Plot Extent Verified:** The plot area of **${targetSize} Sq Yards** is fully consistent with the registered layout conveyance deeds.` : `✅ **Plot Extent Verified:** Layout plot extent is demarcated from registered parent parcel deed.`}\n\nThe deeds verify clear title ownership held under **${docDetailsList.find((d: any) => d.ownerName)?.ownerName || scrapedOwnerName}** with **Nil-Encumbrance** and zero government acquisition or 22A prohibitive locks.`;
-    }
-
-    const encroachmentText = boundaryResult.encroachments.length > 0 
-      ? `I did find something you should look out for. My satellite models flagged **${boundaryResult.encroachments.length} potential encroachment(s)** near the plot boundaries. Specifically: ${boundaryResult.encroachments.map(e => `${e.type} (${e.severity} severity) - ${e.description}`).join(', ')}.`
-      : `I am happy to report that there are **Zero Perimeter Encroachments**! I scanned a 10-meter perimeter around your plot boundaries and found absolutely no temporary sheds, extended compound walls, or illegal power lines crossing into your property.`;
-
-    const deltaPct = pricePrediction.valuationDeltaPercentage;
-    const valuationDeltaPct = parseFloat(deltaPct.toFixed(2));
-    const fallbackLogicBreakdown = `### Hello! I am your AI Land Verification Assistant 👋\n\nI have just completed a comprehensive, multi-layered scan of the plot you requested in **${village}, ${district}**. Let me walk you through exactly how I analyzed this property step-by-step so you know exactly what you're looking at.\n\n#### 📜 1. How I Checked the Legal Documents\n\n${legalVerificationText}\n\nI also queried the local municipal development authority database. I can confirm this plot officially falls under the **Residential/Mixed-Use Zone (R-2)**. Any required land-use conversion from agricultural to non-agricultural (NA) status has been fully finalized and recorded in the system.\n\n#### 🌍 2. How I Mapped the Boundaries\n\nNext, I pulled high-resolution, multi-spectral satellite imagery (using Sentinel-2 and Landsat-8) and ran it through my proprietary U-Net segmentation model. I compared the physical ground truth against the digitized government layout maps.\n\nI found a **${boundaryResult.accuracyPercentage}% match** between the physical ground boundaries and the official layout maps. That is incredibly precise! The tiny bit of variance is well within the acceptable tolerance limit of 0.5 meters, so you won't have to worry about boundary disputes with your neighbors.\n\n${encroachmentText}\n\nI also checked for road access using OpenStreetMap data. You have direct public roadway connections with stable transit corridors, meaning your plot is definitely not landlocked!\n\n#### 🌾 3. How I Analyzed the Environment\n\nBy analyzing regional geological survey datasets and cross-referencing them with localized hydrological maps, I was able to evaluate the sub-surface conditions without ever digging a hole!\n\nThe geological profiles classify the soil here as high-integrity **Clay Loam**. I estimate the structural bearing capacity to be around 250 kN/m². This is fantastic news because it means you won't need to spend extra money on expensive deep-pile foundations if you decide to build a standard house.\n\nI also mapped the topography and elevation. The plot sits at an elevated position, giving it a **LOW** flood vulnerability rating. Water will drain rapidly during heavy monsoons, and I found no historical waterlogging zones within a 500-meter radius.\n\n#### 📈 4. My Final Valuation & Verdict\n\nFinally, I used a spatial regression Machine Learning model to evaluate recent transaction data, infrastructural proximity, and historical price appreciation trends in **${village}**.\n\nMy model predicts a fair-market rate of **₹${pricePrediction.predictedPricePerSqYard.toLocaleString('en-IN')}/sq yard** for this specific micro-market. For your **${targetSize} sq yard** property, my estimated total fair market value is **₹${pricePrediction.predictedTotalMarketValue.toLocaleString('en-IN')}**${hasBuildingStructure && buildingFloors > 0 ? ` (combining land at ₹${((pricePrediction.landFairValue || (pricePrediction.predictedPricePerSqYard * targetSize))).toLocaleString('en-IN')} and ${buildingFloors}-floor building structure at ₹${(pricePrediction.structureFairValue || 0).toLocaleString('en-IN')})` : ''}.\n\nYou entered a price of **₹${userPrice.toLocaleString('en-IN')}**, which means you are looking at a deal that is **${valuationDeltaPct > 0 ? `${valuationDeltaPct}% below my estimated market average` : valuationDeltaPct < 0 ? `${Math.abs(valuationDeltaPct)}% above my estimated market average` : `at exact parity with estimated fair market value`}**.\n\n**My Final Advice:** ${verdictMapped === 'BUY' ? 'This property presents high long-term appreciation potential and the legal title looks very clean. I highly recommend proceeding with this transaction!' : 'I have identified some critical risk factors that you should be careful about. Please proceed with extreme caution and mandate a manual physical survey before making any financial commitments.'}\n\nI hope this detailed explanation gives you the confidence you need!`;
-
     const fallbackResult = {
       safetyScore: riskAssessment.overallScore,
       verdict: verdictMapped,
@@ -1821,8 +1816,8 @@ Produce a highly detailed, lengthy report that matches the required JSON structu
       priceValuation: pricePrediction.marketRating === 'OVERVALUED' ? 'FLAGGED' : 'VERIFIED',
       detectedStructures: detectedStructuresCount,
       roadAccess: overpassData?.roadAccess ?? true,
-      historyAnalysis: `The plot coordinates at ${village || 'site'} indicate high spatial stability over the last five years based on Sentinel/Landsat satellite imagery composites.`,
-      logicBreakdown: fallbackLogicBreakdown,
+      historyAnalysis: honestHistory,
+      logicBreakdown: honestReport,
       soilType: realEnvData?.soilType || "Clay",
       floodRisk: realEnvData?.floodRisk || "LOW",
       proximityData: overpassData ? {
@@ -1882,10 +1877,7 @@ Produce a highly detailed, lengthy report that matches the required JSON structu
       // Real 90-day weather risk + 7-day forecast from Open-Meteo
       weatherRiskData: weatherData,
       ulpin: resolvedUlpin,
-      isDigiLockerVerified: true,
-      digiLockerSignedBy,
-      digiLockerTimestamp,
-      digitalSignatureHash
+      isDigiLockerVerified: false
     };
 
     return res.json(fallbackResult);

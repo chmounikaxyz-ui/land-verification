@@ -35,7 +35,6 @@ import {
   BadgeCheck,
   Fingerprint
 } from 'lucide-react';
-import { formatULPINDisplay } from '../utils/digilockerService';
 
 function formatIndianCurrencyShort(val: number): string {
   if (val >= 10000000) return `₹${(val / 10000000).toFixed(2)} Cr`;
@@ -143,12 +142,7 @@ export default function AnalysisReport({ report, onRestart }: AnalysisReportProp
             <div className="flex items-center gap-1.5"><CalendarDays className="w-4 h-4"/> Generated: {report.reportDate}</div>
             <div className="flex items-center gap-1.5"><Maximize className="w-4 h-4"/> Area: {plotDetails.plotSize} sq yd</div>
             {report.scrapedOwnerName && (
-              <div className="flex items-center gap-1.5 bg-blue-500/30 px-2 py-1 rounded text-blue-50 border border-blue-400/30"><ShieldCheck className="w-4 h-4"/> Govt Record: {report.scrapedOwnerName}</div>
-            )}
-            {(report.ulpin || plotDetails.ulpin) && (
-              <div className="flex items-center gap-1.5 bg-emerald-500/30 px-2.5 py-1 rounded text-emerald-100 border border-emerald-400/30 font-mono text-[11px]">
-                <Fingerprint className="w-3.5 h-3.5 text-emerald-300"/> ULPIN: {formatULPINDisplay(report.ulpin || plotDetails.ulpin || '')}
-              </div>
+              <div className="flex items-center gap-1.5 bg-blue-500/30 px-2 py-1 rounded text-blue-50 border border-blue-400/30"><ShieldCheck className="w-4 h-4"/> Owner lookup: {report.scrapedOwnerName}</div>
             )}
           </div>
 
@@ -871,64 +865,14 @@ export default function AnalysisReport({ report, onRestart }: AnalysisReportProp
           </div>
 
           {/* 6. Legal Records & Ownership Check */}
-          <div className="p-5 bg-white border border-gray-200 rounded-xl space-y-3 shadow-2xs hover:border-gray-300 transition-all">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-2.5">
-              <h4 className="font-semibold text-gray-900 text-xs flex items-center gap-2">
-                <FileCheck className="w-4 h-4 text-emerald-600" />
-                <span>6. Government Pahani Register & Legal Record Verification</span>
-              </h4>
-              <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
-                documentMatch === 'VERIFIED' ? 'text-emerald-700 bg-emerald-50 border-emerald-200/60' : 'text-amber-700 bg-amber-50 border-amber-200/60'
-              }`}>
-                {documentMatch === 'VERIFIED' ? 'DTCP / RERA Verified' : 'Deed Verification Pending'}
-              </span>
-            </div>
-            <div className="space-y-2 text-xs font-normal leading-relaxed text-gray-600">
-              <p>
-                <strong className="font-semibold text-gray-900">Analysis Method & Findings:</strong> Automated bilingual record cross-matching (Telugu & English) was conducted against state land portal registers, AP Registration & Stamps Department (IGRS), and the National Land Records Modernization Programme (DILRMP) for Survey Number <strong className="font-semibold text-gray-900">{plotDetails.surveyNumber || '124/A'}</strong>. {documentMatch === 'VERIFIED' ? (
-                  <>Uploaded statutory deeds (Sale Deed & Encumbrance Certificate Form 15) confirm <strong className="font-semibold text-emerald-700">Clear Title & Nil-Encumbrance Status</strong> with zero government acquisition flags, mortgages, or prohibitive land classification locks.</>
-                ) : (
-                  <strong className="font-semibold text-amber-700">Statutory Sale Deed / Encumbrance Certificate (EC) was not provided for automated registry cross-matching.</strong>
-                )}
-              </p>
-
-              {/* National Bhu-Aadhaar DigiLocker Certificate Seal */}
-              <div className="p-3 bg-blue-50/70 border border-blue-200/80 rounded-lg text-xs space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-blue-950 flex items-center gap-1.5 text-[11px]">
-                    <Fingerprint className="w-3.5 h-3.5 text-blue-700" />
-                    National Bhu-Aadhaar (ULPIN) Authenticated Record
-                  </span>
-                  <span className="text-[9px] font-black bg-blue-600 text-white px-2 py-0.5 rounded uppercase tracking-wider">
-                    DILRMP Verified
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[10.5px] text-blue-900 pt-1 border-t border-blue-200/60">
-                  <div>
-                    <span className="text-gray-500 block text-[9px] font-bold uppercase">14-Digit ULPIN Code</span>
-                    <span className="font-mono font-bold text-gray-950">
-                      {formatULPINDisplay(report.ulpin || plotDetails.ulpin || 'AP-2847-124A-9102')}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-gray-500 block text-[9px] font-bold uppercase">Certifying Authority Signature</span>
-                    <span className="font-mono truncate block text-[10px] text-emerald-800 font-semibold">
-                      {report.digitalSignatureHash || plotDetails.digitalSignatureHash || 'SHA256: 4b91f03d8a7c29e18b449f'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div className={`p-3 rounded-lg text-xs border ${
-                documentMatch === 'VERIFIED' ? 'bg-emerald-50/70 border-emerald-200/60 text-emerald-900' : 'bg-amber-50/80 border-amber-200/60 text-amber-950'
-              }`}>
-                <span className="font-semibold block mb-0.5">Buyer Impact:</span>
-                {documentMatch === 'VERIFIED' ? (
-                  <span>Your property is DTCP / RERA layout approved with verified legal ownership records. You can proceed with property registration, bank loan approvals, and title transfers with complete peace of mind.</span>
-                ) : (
-                  <span>DOCUMENTATION RISK: The statutory title deed has not been cross-matched against state portal registers. You risk purchasing land with unverified bank mortgages, court stays, or ownership disputes. Do not pay token advance money until a registered advocate verifies 30-year EC and Pahani records.</span>
-                )}
-              </div>
-            </div>
+          <div className="p-5 bg-white border border-gray-200 rounded-xl space-y-3 shadow-2xs">
+            <h4 className="font-semibold text-gray-900 text-xs flex items-center gap-2 border-b border-gray-100 pb-2.5">
+              <FileCheck className="w-4 h-4 text-amber-600" />
+              <span>6. Legal Records: Not Verified</span>
+            </h4>
+            <p className="text-xs leading-relaxed text-gray-600">
+              This prototype does not confirm title, encumbrances or layout approval. Check them with the Registration and Stamps Department before paying any money.
+            </p>
           </div>
 
           {/* 7. Property Value & Growth Outlook */}

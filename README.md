@@ -1,20 +1,34 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🛰️ Land Verification & Property Valuation
 
-# Run and deploy your AI Studio app
+A research prototype that screens a plot of land using aerial imagery, map data and uploaded documents.
 
-This contains everything you need to run your app locally.
+**[Live demo](https://land-verification.onrender.com/)**
 
-View your app in AI Studio: https://ai.studio/apps/8afd0eb5-c1b0-4709-94b5-a446ba88e7db
+> **Important:** This is not a legal or cadastral verification. Some results are estimates or placeholder text. Do not use them to buy or sell land. Confirm everything with official records and a licensed surveyor.
+
+## What It Explores
+- Aerial imagery of a plot, analysed with a YOLOv8 service
+- Nearby places and infrastructure from map data
+- Reading uploaded land documents (OCR)
+- Indicative price estimates and an AI-written report
+
+## Research
+The [`reviewer_audit_bundle`](reviewer_audit_bundle) folder holds material for our study of land-use classification across Andhra Pradesh.
+
+## Tech Stack
+React · TypeScript · Vite · Express · Leaflet · Supabase · Gemini · FastAPI · OpenCV · YOLOv8
 
 ## Run Locally
+Needs Node.js and Python. Copy `.env.example` to `.env` and add your keys.
 
-**Prerequisites:**  Node.js
+```bash
+git clone https://github.com/chmounikaxyz-ui/land-verification.git
+cd land-verification
+npm install
+npm run dev        # http://localhost:3005
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+# Optional ML service, in a second terminal
+cd python_ml
+pip install -r requirements.txt python-dotenv
+python main.py     # port 8000
+```
